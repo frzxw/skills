@@ -1,0 +1,20 @@
+{
+  "description": "Agent skills maintained by Fariz, with docs tooling.",
+  "devDependencies": {
+    "markdownlint-cli2": "^0.20.0",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "skills",
+  "private": true,
+  "scripts": {
+    "check": "npm run lint && npm run format:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "lint:fix": "markdownlint-cli2 --fix \"**/*.md\" \"#node_modules\""
+  },
+  "version": "0.1.0"
+}
