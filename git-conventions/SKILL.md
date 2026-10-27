@@ -156,10 +156,13 @@ lifecycle). Four consequences:
 2. The PR number is the unique change ID. Squash-merge bodies carry
    `Refs: #<PR number>` or the linked issue, so commits, reviews,
    changelog entries, and status records key on one identifier.
-3. The description follows `assets/pull_request_template.md`:
-   what, why, how tested, plus the change-request fields the CM
-   process names (impact, affected components, risk and rollback,
-   disposition). Descriptions stay neutral: no internal labels,
+3. The description follows `assets/pull_request_template.md`, in the
+   canonical section order: Summary, Changes, Type of change, How was
+   this tested, Checklist. The change-request fields the CM process
+   names are folded into that structure: impact and risk and rollback
+   inside Changes, the type ticked against the title's type, the
+   reviewer's disposition recorded at the checklist.
+   Descriptions stay neutral: no internal labels,
    codenames, or design-document references an outside reader cannot
    resolve.
 4. Review approval is the recorded disposition. A merge without a
