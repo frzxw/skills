@@ -13,7 +13,7 @@
       "prompt": "Name two branches: one for my work adding a retry budget to the auth client, one for a fix to the session timeout bug."
     },
     {
-      "expected_output": "A PR title that is exactly a Conventional Commits header (feat(auth): add configurable retry budget, under 72 chars) and a description following the template sections: What, Why with a linked issue or an explained absence, How tested, Impact naming the breaking config change and migration path, Risk and rollback, and the checklist. Neutral wording, no internal codenames.",
+      "expected_output": "A PR title that is exactly a Conventional Commits header (feat(auth): add configurable retry budget, under 72 chars) and a description following the template sections in order: Summary (with the missing issue explained), Changes with the breaking config change, its migration path, and risk and rollback, Type of change ticked feat plus breaking change, How was this tested (cargo test, passed), and the Checklist. Neutral wording, no internal codenames.",
       "files": [],
       "id": 3,
       "prompt": "Draft the PR title and description for merging the retry budget feature. It changes the config format, so old config files stop loading; tests were run with cargo test and passed; there is no issue filed for it."
