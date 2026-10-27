@@ -6,9 +6,10 @@ format so any compatible agent can install a folder as-is.
 
 ## Skills
 
-| Skill                   | Status | Purpose                                                                               |
-| ----------------------- | ------ | ------------------------------------------------------------------------------------- |
-| [humanizer](humanizer/) | v1     | Removes AI-writing patterns from prose so text reads human: chat, documents, PR text. |
+| Skill                               | Status | Purpose                                                                               |
+| ----------------------------------- | ------ | ------------------------------------------------------------------------------------- |
+| [humanizer](humanizer/)             | v1     | Removes AI-writing patterns from prose so text reads human: chat, documents, PR text. |
+| [git-conventions](git-conventions/) | v1     | One standard for commits, branches, PRs, merges, changelogs, and their enforcement.   |
 
 ## Docs tooling
 
