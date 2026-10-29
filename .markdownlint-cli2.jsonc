@@ -20,5 +20,14 @@
   "globs": ["**/*.md"],
   // Adopted-as-is skills are vendored verbatim (skill-creator), so
   // they are excluded from lint and format checks.
-  "ignores": ["node_modules/**", "skill-creator/**", "ponytail/**"],
+  "ignores": [
+    "node_modules/**",
+    "skill-creator/**",
+    "ponytail/**",
+    "context7/**",
+    "playwright/**",
+    "design-system/**",
+    "system-design/**",
+    "superpowers/**",
+  ],
 }
