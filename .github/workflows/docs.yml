@@ -64,21 +64,17 @@ jobs:
           restore-keys: lychee-
       - uses: lycheeverse/lychee-action@v2
         with:
-          # Adopted-as-is skills are vendored verbatim; their internal
-          # links point at upstream layouts, so they are excluded from
-          # link checks like they are from lint and format checks.
+          # Only the family's own markdown is link-checked. Adopted-as-is
+          # skills are vendored verbatim and their internal links point
+          # at upstream layouts; --exclude-path proved a no-op against
+          # glob inputs, so the input list is positive instead: root and
+          # refined skills in full, plus the attribution README of every
+          # adopted folder.
           args: >-
             --no-progress --cache
-            --exclude-path ./skill-creator
-            --exclude-path ./ponytail
-            --exclude-path ./context7
-            --exclude-path ./playwright
-            --exclude-path ./design-system
-            --exclude-path ./system-design
-            --exclude-path ./superpowers
-            --exclude-path ./caveman
-            --exclude-path ./web-artifacts-builder
-            --exclude-path ./playwright-cli
-            --exclude-path ./playwright-openai
-            "**/*.md"
+            "README.md"
+            "humanizer/**/*.md"
+            "git-conventions/**/*.md"
+            "*/README.md"
+            "superpowers/*/README.md"
           fail: true
