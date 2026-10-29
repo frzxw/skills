@@ -82,8 +82,7 @@ sentence.
     because the writer skipped choosing how clauses relate. Replace
     with a period, comma, colon, or parentheses. One or two in a long
     draft are fine when they clearly beat the alternatives. Some
-    contexts ban them outright; merge messages in Fariz's repos never
-    contain one.
+    contexts ban them outright; merge messages are a common one.
 13. **Stacked qualifiers.** "Could potentially possibly be argued that
     it might." Keep a qualifier only when the source supports it. _Weak
     alone._
@@ -246,20 +245,18 @@ writer's spoken rhythm.
    survive first drafts most often.
 4. Write the final version. Vary sentence length.
 
-## Application for Fariz
+## Applying it in chat and repositories
 
-Fariz's standing rules for chat with him: conclusion in the first
-sentence, one topic per message, no stacked bold headers or walls of
-lists. Long material goes in a document; the chat carries the core and
-the link. His sample voice is terse Indonesian mixed with English
-technical terms; match it. His complaint that produced this skill was
-dense replies where the point drowns, which is patterns 26, 27, and 34
-doing the damage.
+In chat, the patterns that do the most damage are 26, 27, and 34:
+dense replies where the point drowns. Lead with the conclusion in the
+first sentence, keep one topic per message, and avoid stacked bold
+headers and walls of lists. Long material goes in a document; the chat
+carries the core and the link.
 
-For his repositories: PR titles use Conventional Commits; PR
-descriptions stay neutral, with no internal labels or design
-references; commit and merge messages contain no em dash; code comments
-are in English and explain only the why that the code does not show.
+In repositories: PR titles use Conventional Commits; PR descriptions
+stay neutral, with no internal labels or design references; commit and
+merge messages contain no em dash; code comments are in English and
+explain only the why that the code does not show.
 
 ## Attribution
 
@@ -268,5 +265,5 @@ in blader/humanizer by Siqi Chen, which distills Wikipedia's "Signs of
 AI writing" (WikiProject AI Cleanup), and the additions in
 petergyang/no-ai-slop by Peter Yang. Full license texts live in
 `licenses/`. Patterns 28, 35, 37, 38, 39, and 40, the Indonesian
-material, and the Fariz application section are original to this
+material, and the application section are original to this
 repository.
