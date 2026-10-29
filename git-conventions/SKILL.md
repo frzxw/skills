@@ -294,15 +294,15 @@ and bot branch namespaces are exempt from branch rules.
    invalid PR title must all be rejected, and one valid commit must
    pass. Record the verification in the CM plan.
 
-## House rules (Fariz)
+## House rules
 
 - Commit and merge messages contain no em dash.
 - PR titles use Conventional Commits; PR descriptions are neutral,
   with no internal labels or references to private design material.
-- In the skills and vault repos, one file per commit where
+- In documentation and skills repos, one file per commit where
   practical, with Conventional Commits subjects.
-- Code comments, where a repo has a comment standard, follow the
-  ponytail skill; this standard governs change records, not code.
+- Code comments follow the repo's own comment standard, where one
+  exists; this skill governs change records, not code.
 
 ## References in this folder
 
