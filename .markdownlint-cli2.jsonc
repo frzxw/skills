@@ -29,5 +29,7 @@
     "design-system/**",
     "system-design/**",
     "superpowers/**",
+    "caveman/**",
+    "web-artifacts-builder/**",
   ],
 }
