@@ -1,6 +1,6 @@
 # skills
 
-Agent skills maintained by Fariz for his own agents. One folder per
+A collection of agent skills. One folder per
 skill, each with a `SKILL.md` at its root, following the Agent Skills
 format so any compatible agent can install a folder as-is.
 
