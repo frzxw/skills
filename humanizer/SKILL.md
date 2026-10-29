@@ -257,13 +257,3 @@ In repositories: PR titles use Conventional Commits; PR descriptions
 stay neutral, with no internal labels or design references; commit and
 merge messages contain no em dash; code comments are in English and
 explain only the why that the code does not show.
-
-## Attribution
-
-This skill merges and extends two MIT-licensed works: the 26 patterns
-in blader/humanizer by Siqi Chen, which distills Wikipedia's "Signs of
-AI writing" (WikiProject AI Cleanup), and the additions in
-petergyang/no-ai-slop by Peter Yang. Full license texts live in
-`licenses/`. Patterns 28, 35, 37, 38, 39, and 40, the Indonesian
-material, and the application section are original to this
-repository.
