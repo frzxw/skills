@@ -6,11 +6,12 @@ format so any compatible agent can install a folder as-is.
 
 ## Skills
 
-| Skill                               | Status  | Purpose                                                                                        |
-| ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
-| [humanizer](humanizer/)             | v1      | Removes AI-writing patterns from prose so text reads human: chat, documents, PR text.          |
-| [git-conventions](git-conventions/) | v1      | One standard for commits, branches, PRs, merges, changelogs, and their enforcement.            |
-| [skill-creator](skill-creator/)     | adopted | Create, improve, and evaluate agent skills. Adopted as-is from anthropics/skills (Apache-2.0). |
+| Skill                               | Status  | Purpose                                                                                                                 |
+| ----------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [humanizer](humanizer/)             | v1      | Removes AI-writing patterns from prose so text reads human: chat, documents, PR text.                                   |
+| [git-conventions](git-conventions/) | v1      | One standard for commits, branches, PRs, merges, changelogs, and their enforcement.                                     |
+| [skill-creator](skill-creator/)     | adopted | Create, improve, and evaluate agent skills. Adopted as-is from anthropics/skills (Apache-2.0).                          |
+| [ponytail](ponytail/)               | adopted | Lazy senior dev mode: the smallest change that fully solves the task. Adopted as-is from DietrichGebert/ponytail (MIT). |
 
 ## Docs tooling
 
