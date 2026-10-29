@@ -303,14 +303,3 @@ and bot branch namespaces are exempt from branch rules.
   practical, with Conventional Commits subjects.
 - Code comments follow the repo's own comment standard, where one
   exists; this skill governs change records, not code.
-
-## References in this folder
-
-- `references/spec-summary.md` — Conventional Commits 1.0.0
-  essentials.
-- `references/standards-mapping.md` — the ISO/IEEE basis per rule.
-- `references/commitlint-rules.md` — the config-conventional rule
-  table and the house overrides.
-- `references/changelog-paths.md` — git-cliff vs release-please vs
-  hand-kept, and the bump table.
-- `references/hook-managers.md` — lefthook vs husky vs pre-commit.
