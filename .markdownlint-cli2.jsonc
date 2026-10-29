@@ -18,5 +18,7 @@
     "MD024": { "siblings_only": true },
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**"],
+  // Adopted-as-is skills are vendored verbatim (skill-creator), so
+  // they are excluded from lint and format checks.
+  "ignores": ["node_modules/**", "skill-creator/**"],
 }
