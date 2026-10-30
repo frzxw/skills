@@ -3,12 +3,10 @@ package-lock.json
 skill-creator/
 ponytail/
 context7/
-playwright/
+playwright/references/
 design-system/
 system-design/
 superpowers/
 caveman/
 web-artifacts-builder/
-playwright-cli/
-playwright-openai/
 frontend-design/
