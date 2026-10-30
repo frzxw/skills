@@ -33,5 +33,6 @@
     "web-artifacts-builder/**",
     "playwright-cli/**",
     "playwright-openai/**",
+    "frontend-design/**",
   ],
 }
