@@ -75,6 +75,8 @@ jobs:
             "README.md"
             "humanizer/**/*.md"
             "git-conventions/**/*.md"
+            "playwright/*.md"
+            "playwright/licenses/*.md"
             "*/README.md"
             "superpowers/*/README.md"
           fail: true
