@@ -3,10 +3,12 @@
 The superpowers skill set by Jesse Vincent (obra), adopted
 as-is into this repository on 29 October 2026 under the MIT
 License. Each skill keeps its own folder, SKILL.md, LICENSE, and
-attribution README under skills/ inside this set folder;
-nothing here is edited locally. The skills/ level is what
-installers scan, so every skill in the set installs as a
-separate skill while the set stays grouped.
+attribution README inside this set folder; nothing here
+is edited locally. The set lives under the repository's
+skills/ folder because installers recursively scan any
+root skills/ directory: that placement is what makes every
+skill in the set install as a separate skill while the set
+stays grouped under superpowers/.
 
 The set: brainstorming, diagnosing-superpowers,
 dispatching-parallel-agents, executing-plans,
