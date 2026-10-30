@@ -28,7 +28,7 @@
     "playwright/references/**",
     "design-system/**",
     "system-design/**",
-    "superpowers/**",
+    "skills/superpowers/**",
     "caveman/**",
     "web-artifacts-builder/**",
     "frontend-design/**",
