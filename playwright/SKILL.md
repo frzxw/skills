@@ -1,6 +1,6 @@
 ---
 name: playwright
-description: Everything Playwright in one skill. Writing and debugging Playwright tests with @playwright/test: locators, assertions and auto-waiting, fixtures, Page Object Model, flaky tests, tracing, CI/CD, API mocking, authentication, accessibility, visual regression, mobile, Electron, GraphQL, WebSockets. And driving a real browser from the terminal with playwright-cli: navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging, sessions, storage state. Use when a task mentions Playwright in either form, or asks to automate, inspect, or test a web page.
+description: Everything Playwright in one skill — writing and debugging Playwright tests with @playwright/test (locators, assertions and auto-waiting, fixtures, Page Object Model, flaky tests, tracing, CI/CD, API mocking, authentication, accessibility, visual regression, mobile, Electron, GraphQL, WebSockets) and driving a real browser from the terminal with playwright-cli (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging, sessions, storage state). Use when a task mentions Playwright in either form, or asks to automate, inspect, or test a web page.
 ---
 
 # Playwright
