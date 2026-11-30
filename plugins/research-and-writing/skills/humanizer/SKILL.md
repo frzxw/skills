@@ -1,14 +1,15 @@
 ---
 name: humanizer
 description: >-
-  Remove signs of AI-generated writing so prose reads human. Use this
-  skill before sending or publishing any substantial prose: chat replies,
-  documents, reports, PR descriptions, posts, and emails. Use it when
-  editing or reviewing a draft, when writing for a reader who already
-  knows the subject, and when writing in Indonesian, where translation-ese
-  and empty formal phrases are the most common tells. Covers 40 patterns
-  across staging, rhythm, inflation, formatting, chat leftovers,
-  wrong-reader failures, Indonesian failures, and agent failures.
+  Removes signs of AI-generated writing so prose reads human. Use when a
+  user asks to make a draft sound less like AI or to edit or review
+  substantial prose before it is sent or published, such as chat replies,
+  documents, reports, PR descriptions, posts or emails. Also use when
+  writing for a reader who already knows the subject, and when writing in
+  Indonesian, where translation-ese and empty formal phrases are the most
+  common tells. Covers 40 patterns across staging, rhythm, inflation,
+  formatting, chat leftovers, wrong-reader failures, Indonesian failures
+  and agent failures.
 ---
 
 # Humanizer
