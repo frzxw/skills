@@ -7,8 +7,8 @@
 - rename lighting -> blender-lighting
 - rename lookdev -> blender-lookdev
 - rename scenario-blender-lighting-rendering -> blender-light-and-render
-- dihapus volumetric-light: isinya sudah ada di blender-lighting
-- blender-camera: bagian teori diganti penunjuk ke skill kecil
-- blender-lighting: bagian teori diganti penunjuk ke skill kecil
-- blender-lighting: bagian teori diganti penunjuk ke skill kecil
-- composition-plan: bagian teori diganti penunjuk ke skill kecil
+- removed volumetric-light: its content is already in blender-lighting
+- blender-camera: theory section replaced by a pointer to a small skill
+- blender-lighting: theory section replaced by a pointer to a small skill
+- blender-lighting: theory section replaced by a pointer to a small skill
+- composition-plan: theory section replaced by a pointer to a small skill
