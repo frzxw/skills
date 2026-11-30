@@ -38,6 +38,18 @@ Lefthook runs the relevant checks on commit and validates the commit message. `L
 
 CI runs the same checks. A pull request merges when they pass.
 
+## Branches
+
+| Branch         | Purpose                                                                           |
+| -------------- | --------------------------------------------------------------------------------- |
+| `main`         | Released state. Only release pull requests and hotfixes land here.                |
+| `develop`      | Integration branch. Open pull requests against it.                                |
+| `experimental` | Scratch space for trying skills and tooling. Nothing here is supported or merged blindly. |
+| `feat/*`, `fix/*`, `docs/*`, `ci/*` | Short-lived branches cut from `develop`. Deleted after merge. |
+
+Promote `develop` to `main` with a pull request when a release is ready. release-please then opens the
+release pull request.
+
 ## Commits and pull requests
 
 - Conventional Commits: `feat(editorial): add whip-pan transition`, `fix(cinematography): correct EV table`.
