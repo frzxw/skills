@@ -43,7 +43,7 @@ DOMAINS = [
     ("documents-office", "Documents and office files", "Word, Excel, PowerPoint and PDF files, and co-authoring documents."),
     ("browser-automation", "Browser and computer use", "Driving Chrome, the built-in browser and the desktop."),
     ("research-and-writing", "Research and writing", "Deep research across many sources, and learning new topics."),
-    ("claude-tooling", "Claude tooling", "Building plugins, agents, hooks and commands for Claude Code, and recommending automations."),
+    ("skill-authoring", "Skill and plugin authoring", "Building plugins, agents, hooks and commands for Claude Code, and recommending automations."),
 ]
 
 PLUGIN_DOMAIN = {
@@ -103,10 +103,10 @@ PLUGIN_DOMAIN = {
     "pdf-viewer": "documents-office",
     "humanizer": "research-and-writing",
     "postiz": "research-and-writing",
-    "plugin-dev": "claude-tooling",
-    "skill-creator": "claude-tooling",
-    "cowork-plugin-management": "claude-tooling",
-    "claude-code-setup": "claude-tooling",
+    "plugin-dev": "skill-authoring",
+    "skill-creator": "skill-authoring",
+    "cowork-plugin-management": "skill-authoring",
+    "claude-code-setup": "skill-authoring",
 }
 
 BUILTIN_DOMAIN = {
@@ -129,13 +129,13 @@ BUILTIN_DOMAIN = {
     "web-artifacts-builder": "ui-design",
     "frontend-design": "ui-design",
     "dataviz": "infographics",
-    "import-memory": "claude-tooling",
-    "skill-creator": "claude-tooling",
-    "product-self-knowledge": "claude-tooling",
-    "explain-usage": "claude-tooling",
-    "setup-claude": "claude-tooling",
-    "cowork-plugin": "claude-tooling",
-    "plugin-authoring": "claude-tooling",
+    "import-memory": "skill-authoring",
+    "skill-creator": "skill-authoring",
+    "product-self-knowledge": "skill-authoring",
+    "explain-usage": "skill-authoring",
+    "setup-claude": "skill-authoring",
+    "cowork-plugin": "skill-authoring",
+    "plugin-authoring": "skill-authoring",
 }
 
 INSTALLED_FROM = {
