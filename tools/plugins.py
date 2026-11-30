@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Maintain the plugins in plugins/ and the marketplace that lists them.
 
-  python3 tools/plugins.py build      rewrite plugin.json, README.md, THIRD_PARTY.md and marketplace.json
+  python3 tools/plugins.py build      rewrite plugin.json, README.md, THIRD_PARTY.md, marketplace.json and skills.sh.json
   python3 tools/plugins.py validate   check structure, skill frontmatter and provenance; exit 1 on errors
 
 The rules come from two places: the plugin-structure guidance (manifest in .claude-plugin/, components at
@@ -330,6 +330,42 @@ def write_manifest(name, plugin):
     )
 
 
+GROUP_TITLES = {
+    "3d-scenes": "3D scenes",
+    "animation": "Animation",
+    "cinematography": "Cinematography",
+    "editorial": "Editorial",
+    "engineering-workflow": "Engineering workflow",
+    "infographics": "Infographics",
+    "research-and-writing": "Research and writing",
+    "scriptwriting": "Scriptwriting",
+    "skill-authoring": "Skill authoring",
+    "sound-design": "Sound design",
+    "ui-design": "UI design",
+    "visual-effects": "Visual effects",
+}
+
+
+def write_skills_sh(names):
+    """skills.sh.json groups the repository page on skills.sh by plugin. It changes display only."""
+    groupings = [
+        {
+            "title": GROUP_TITLES[n],
+            "description": META[n][2],
+            "skills": [d.name for d in skills_of(PLUGINS / n)],
+        }
+        for n in names
+    ]
+    data = {
+        "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+        "notGrouped": "bottom",
+        "groupings": groupings,
+    }
+    (ROOT / "skills.sh.json").write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
 def cmd_build(_):
     for name in META:
         plugin = PLUGINS / name
@@ -368,6 +404,7 @@ def cmd_build(_):
     (out / "marketplace.json").write_text(
         json.dumps(market, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    write_skills_sh(sorted(META))
     print(f"built {len(META)} plugins")
 
 
