@@ -35,7 +35,7 @@ gh api -X PATCH "repos/$repo" --input - <<'JSON'
 JSON
 
 # Ruleset for main. Import it only after Actions runs, or the required checks block every merge.
-gh api -X POST "repos/$repo/rulesets" --input .github/rulesets/main.json
+for r in main develop; do gh api -X POST "repos/$repo/rulesets" --input ".github/rulesets/$r.json"; done
 
 # Allow Actions to open the release pull request.
 gh api -X PUT "repos/$repo/actions/permissions/workflow" -f default_workflow_permissions=read \
