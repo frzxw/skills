@@ -12,9 +12,9 @@ Back to the [catalog](../README.md).
 
 ### scriptwriting
 
-Divisi naskah: riset, ide, hook, struktur cerita, storyboard, previs. Untuk video explainer pendek.
+Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (22):
 

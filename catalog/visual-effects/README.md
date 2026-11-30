@@ -12,9 +12,9 @@ Back to the [catalog](../README.md).
 
 ### visual-effects
 
-Divisi efek visual: api, asap, partikel, shader, bloom, fisika, simulasi.
+Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (6):
 

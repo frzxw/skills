@@ -29,9 +29,9 @@ Skills (1):
 
 ### animation
 
-Divisi animasi: prinsip, timing, easing, karakter, teks kinetik, judul, gerak prosedural.
+Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (14):
 
