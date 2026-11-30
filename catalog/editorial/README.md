@@ -14,7 +14,7 @@ Back to the [catalog](../README.md).
 
 Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (21):
 

@@ -20,7 +20,7 @@ Code-drawn stills, drawing timelapses, films, explainers and interactive web ani
 scores composed in code.
 
 v0.10.1 · Alex Greenshpun · [source](https://github.com/alexgreensh/anidoodle) · Apache-2.0 · installed
-from: My uploads
+from: Local upload
 
 Skills (1):
 
@@ -31,7 +31,7 @@ Skills (1):
 
 Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (14):
 
@@ -71,7 +71,7 @@ Ten Claude Code skills that make animations for reels, no footage needed: low-po
 dan-koe, zach-d-films, stick-figure, minimalistic-graphics, map-route, breakdown and graph.
 
 v1.1.1 · Artem Novitckii · [source](https://github.com/artemnovitckii/claude-animation-skills) · MIT ·
-installed from: My uploads
+installed from: Local upload
 
 Skills (10):
 
@@ -100,7 +100,7 @@ Skills (10):
 Official GSAP skills for Claude, Cursor, and other AI agents — animations, timelines, ScrollTrigger,
 plugins, utilities, React, and performance
 
-v1.0.0 · installed from: My uploads
+v1.0.0 · installed from: Local upload
 
 Skills (8):
 
@@ -126,7 +126,7 @@ SVG animation in two skills: svg-animation (draw-on, morph, motion path, SMIL/CS
 loop) and svg-character-animation (rig acting with GSAP, Remotion and HyperFrames).
 
 v0.2.0 · iart-ai, openmontageinc, supermemoryai (merged) · MIT (svg-animation); AGPL-3.0
-(svg-character-animation); see LICENSE in each skill folder · installed from: My uploads
+(svg-character-animation); see LICENSE in each skill folder · installed from: Local upload
 
 Skills (2):
 

@@ -15,7 +15,7 @@ Back to the [catalog](../README.md).
 3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures
 and sky.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (15):
 

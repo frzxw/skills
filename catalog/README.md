@@ -1,6 +1,6 @@
 # Catalog
 
-The plugins and skills I keep, grouped by field. Each field page lists its plugins with their
+The plugins and skills this repository keeps, grouped by field. Each field page lists its plugins with their
 skills, agents and commands, plus the built-in skills that belong to that field.
 
 28 plugins, 240 plugin skills, 10 built-in skills, 15 fields.

@@ -14,7 +14,7 @@ Back to the [catalog](../README.md).
 
 Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (25):
 

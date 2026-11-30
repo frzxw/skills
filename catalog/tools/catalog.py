@@ -200,7 +200,7 @@ BUILTIN_DOMAIN = {
 }
 
 INSTALLED_FROM = {
-    "My Uploads": "My uploads",
+    "My Uploads": "Local upload",
     "anthropic-plugin-directory": "Plugin directory",
     "knowledge-work-plugins": "Anthropic knowledge-work-plugins",
 }
@@ -384,7 +384,7 @@ def overlaps_page(cur, total_plugins, total_skills):
         "# Left out and why",
         "",
         wrap(
-            "The inventory holds every plugin and skill in my setup. The catalog lists only the ones worth keeping: "
+            "The inventory holds every plugin and skill that was considered. The catalog lists only the ones worth keeping: "
             "where skills overlap, one wins and the rest are dropped. This page records each call."
         ),
         "",
@@ -457,7 +457,7 @@ def cmd_build(_args):
     idx = [
         "# Catalog",
         "",
-        "The plugins and skills I keep, grouped by field. Each field page lists its plugins with their",
+        "The plugins and skills this repository keeps, grouped by field. Each field page lists its plugins with their",
         "skills, agents and commands, plus the built-in skills that belong to that field.",
         "",
         f"{len(plugins)} plugins, {total_s} plugin skills, {len(builtin)} built-in skills, {len(rows)} fields.",

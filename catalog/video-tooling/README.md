@@ -16,7 +16,7 @@ Back to the [catalog](../README.md).
 
 HyperFrames by HeyGen: write HTML, render video. Skills only; uses npx hyperframes at run time.
 
-v0.1.0 · HeyGen · Apache-2.0 · installed from: My uploads
+v0.1.0 · HeyGen · Apache-2.0 · installed from: Local upload
 
 Skills (9):
 
@@ -68,7 +68,7 @@ Remotion extras: core rules plus CLI, animation plus keyframes, data viz, creati
 video formats, and a HyperFrames to Remotion migration. Slimmed from 19 skills; overlaps with the official
 remotion plugin removed.
 
-v0.2.0 · phamthanhnghia · installed from: My uploads
+v0.2.0 · phamthanhnghia · installed from: Local upload
 
 Skills (5):
 

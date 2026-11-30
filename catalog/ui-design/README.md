@@ -39,7 +39,8 @@ MCP servers: `asana`, `atlassian`, `figma`, `gmail`, `google calendar`, `interco
 Skills for designers and engineers to build better user interfaces: animation, motion, gestures, polish, and
 design review. Based on Emil Kowalski's skills.
 
-v0.1.0 · Emil Kowalski · [source](https://github.com/emilkowalski/skills) · MIT · installed from: My uploads
+v0.1.0 · Emil Kowalski · [source](https://github.com/emilkowalski/skills) · MIT · installed from: Local
+upload
 
 Skills (18):
 
@@ -86,7 +87,7 @@ Skills (18):
 Design fluency for frontend development. 1 skill with 24 commands (/impeccable polish, /impeccable audit,
 /impeccable critique, etc.) and curated anti-pattern detection.
 
-v4.12.0 · Paul Bakaus · [source](https://github.com/pbakaus/impeccable) · installed from: My uploads
+v4.12.0 · Paul Bakaus · [source](https://github.com/pbakaus/impeccable) · installed from: Local upload
 
 Skills (1):
 
@@ -113,7 +114,7 @@ Hook events: `PostToolUse`, `SessionStart`, `Stop`
 UI/UX design intelligence for web, mobile and desktop, with searchable style, palette and font data
 (nextlevelbuilder/ui-ux-pro-max-skill).
 
-v0.1.0 · Personal clone · installed from: My uploads
+v0.1.0 · Personal clone · installed from: Local upload
 
 Skills (1):
 
@@ -125,7 +126,7 @@ Skills (1):
 Vendor-neutral UX principles as skills: writing for users, messages and global audiences, inclusive content,
 accessibility, visual foundations, and component usage.
 
-v0.2.0 · installed from: My uploads
+v0.2.0 · installed from: Local upload
 
 Skills (8):
 
@@ -153,7 +154,7 @@ Skills (8):
 
 Review UI code against Vercel's Web Interface Guidelines (vercel-labs/agent-skills).
 
-v0.1.0 · Personal clone · installed from: My uploads
+v0.1.0 · Personal clone · installed from: Local upload
 
 Skills (1):
 

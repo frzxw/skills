@@ -14,7 +14,7 @@ Back to the [catalog](../README.md).
 
 Sound for video: cue maps, SFX, music, mix, loudness and licensing.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (11):
 
