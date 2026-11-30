@@ -12,10 +12,9 @@ Back to the [catalog](../README.md).
 
 ### cinematography
 
-Divisi kamera dan cahaya: gerak kamera, ukuran shot, sudut, lensa, komposisi, continuity, lighting, lookdev,
-exposure.
+Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (25):
 

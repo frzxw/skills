@@ -2,11 +2,11 @@
   {
     "name": "3d-scenes",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi scene 3D: blockout, set dressing, lingkungan, kota, vegetasi, makhluk, langit. Memakai Blender dan Three.js.",
+    "author": "frzxw",
+    "description": "3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures and sky.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -98,11 +98,11 @@
   {
     "name": "animation",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi animasi: prinsip, timing, easing, karakter, teks kinetik, judul, gerak prosedural.",
+    "author": "frzxw",
+    "description": "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -170,11 +170,11 @@
   {
     "name": "cinematography",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi kamera dan cahaya: gerak kamera, ukuran shot, sudut, lensa, komposisi, continuity, lighting, lookdev, exposure.",
+    "author": "frzxw",
+    "description": "Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -914,11 +914,11 @@
   {
     "name": "editorial",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi editing: continuity, cut, pacing, beat sync, transisi, B-roll, dan resep shot.",
+    "author": "frzxw",
+    "description": "Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -1546,11 +1546,11 @@
   {
     "name": "infographics",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi grafik data: chart, infografis, peta, dan gerak data.",
+    "author": "frzxw",
+    "description": "Data graphics: charts, infographics, maps and data motion with honest scales.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -2266,11 +2266,11 @@
   {
     "name": "scriptwriting",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi naskah: riset, ide, hook, struktur cerita, storyboard, previs. Untuk video explainer pendek.",
+    "author": "frzxw",
+    "description": "Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -2453,11 +2453,11 @@
   {
     "name": "sound-design",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi suara: cue map, SFX, musik, mix, loudness, lisensi.",
+    "author": "frzxw",
+    "description": "Sound for video: cue maps, SFX, music, mix, loudness and licensing.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {
@@ -3151,11 +3151,11 @@
   {
     "name": "visual-effects",
     "version": "1.0.0",
-    "author": "Kurasi pribadi",
-    "description": "Divisi efek visual: api, asap, partikel, shader, bloom, fisika, simulasi.",
+    "author": "frzxw",
+    "description": "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.",
     "repository": "",
     "homepage": "",
-    "license": "Lihat THIRD_PARTY.md",
+    "license": "SEE LICENSE IN THIRD_PARTY.md",
     "installed_from": "My uploads",
     "skills": [
       {

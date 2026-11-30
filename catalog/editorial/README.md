@@ -12,9 +12,9 @@ Back to the [catalog](../README.md).
 
 ### editorial
 
-Divisi editing: continuity, cut, pacing, beat sync, transisi, B-roll, dan resep shot.
+Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (21):
 

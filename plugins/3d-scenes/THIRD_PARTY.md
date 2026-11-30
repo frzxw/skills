@@ -19,8 +19,8 @@
 | threejs-visual-validation               | linegel/threejs-complete-set-of-skill       | e3c9563 | ISC          |
 | 3d-scenes-guide                         | original                                    | -       | kit-original |
 
-Catatan: skill diganti nama dan sebagian isinya diringkas; teori yang diekstrak ke skill kecil diganti
-penunjuk. Daftar perubahan di CHANGELOG.md.
-'original' berarti teks ditulis untuk kit ini dari tata bahasa film standar. Angka retensi di skill cerita
-adalah klaim sumber, belum diverifikasi.
-Pada `fire-smoke-vfx` baris description diberi tanda kutip agar YAML valid.
+Note: skills were renamed and some were condensed; theory extracted into small skills was replaced by
+pointers. The changes are listed in CHANGELOG.md.
+'original' means the text was written for this kit from standard film grammar. The retention figures in
+the story skills are claims from their sources and are not verified.
+In `fire-smoke-vfx` the description line is quoted so the YAML stays valid.

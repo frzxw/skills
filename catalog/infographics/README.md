@@ -12,9 +12,9 @@ Back to the [catalog](../README.md).
 
 ### infographics
 
-Divisi grafik data: chart, infografis, peta, dan gerak data.
+Data graphics: charts, infographics, maps and data motion with honest scales.
 
-v1.0.0 · Kurasi pribadi · Lihat THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
 
 Skills (7):
 
