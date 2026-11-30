@@ -35,6 +35,12 @@ format so any compatible agent can install a folder as-is.
 | [writing-plans](skills/superpowers/writing-plans/)                                   | adopted | Use when you have a spec or requirements for a multi-step task, before touching code Adopted as-is from obra/superpowers (MIT).                                                               |
 | [writing-skills](skills/superpowers/writing-skills/)                                 | adopted | Use when creating new skills, editing existing skills, or verifying skills work before deployment Adopted as-is from obra/superpowers (MIT).                                                  |
 
+## Catalog
+
+The [catalog](catalog/README.md) documents the plugins and skills in my Claude setup, grouped by field
+(scriptwriting, cinematography, platforms and infrastructure, and so on), including the skills that
+ship with Claude. It records names, authors and descriptions. It does not copy the skill files.
+
 ## Docs tooling
 
 Every Markdown file in this repo is linted and format-checked. The same
