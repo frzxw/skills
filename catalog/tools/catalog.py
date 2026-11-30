@@ -17,6 +17,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import textwrap
 from pathlib import Path
@@ -34,15 +35,15 @@ DOMAINS = [
     ("animation", "Animation", "Animation principles, timing, easing, characters, kinetic type, SVG, GSAP and reel-style animation kits."),
     ("infographics", "Infographics and data viz", "Charts, infographics, maps and data motion, with honest scales and clear headlines."),
     ("video-tooling", "Video tooling", "HTML-to-video and React-to-video renderers: HyperFrames and Remotion."),
-    ("ui-design", "UI and UX design", "Design systems, anti-slop frontend design, UX writing, accessibility, Figma and motion for interfaces."),
-    ("engineering-workflow", "Engineering workflow", "Process skills, feature development, code and PR review, testing, and language servers."),
+    ("ui-design", "UI and UX design", "Anti-slop frontend design, UX writing, accessibility, design handoff and research, and motion for interfaces."),
+    ("engineering-workflow", "Engineering workflow", "Feature development, code and PR review, testing strategy, incident response and other engineering routines."),
     ("security", "Security", "Vulnerability scanning, threat modelling, patch review and secure-coding hooks."),
     ("platforms-and-infra", "Platforms and infrastructure", "Deploy, database, payments, edge and observability platforms with their MCP servers."),
     ("data-analytics", "Data and analytics", "SQL, exploration, statistics, validation, visualisation and dashboards."),
-    ("documents-office", "Documents and office files", "Docs, Word, Excel, PowerPoint, PDF and Google Workspace files."),
+    ("documents-office", "Documents and office files", "Word, Excel, PowerPoint and PDF files, and co-authoring documents."),
     ("browser-automation", "Browser and computer use", "Driving Chrome, the built-in browser and the desktop."),
-    ("research-and-writing", "Research and writing", "Deep research, learning, daily brief, de-slopping prose and social publishing."),
-    ("claude-tooling", "Claude tooling", "Building skills, plugins and setups for Claude, plus product knowledge and usage reports."),
+    ("research-and-writing", "Research and writing", "Deep research across many sources, and learning new topics."),
+    ("claude-tooling", "Claude tooling", "Building plugins, agents, hooks and commands for Claude Code, and recommending automations."),
 ]
 
 PLUGIN_DOMAIN = {
@@ -286,9 +287,58 @@ def plugin_section(p):
     return out
 
 
+def dropped_sets(cur):
+    """Return (plugin names, plugin:skill refs, built-in names) that curation leaves out."""
+    plugins = set(cur["platform"]["plugins"]) | set(cur["vendored"]["plugins"])
+    skills = set(cur["vendored"]["skills"]) | set(cur["narrow"]["skills"])
+    builtin = set(cur["builtin_platform"]["refs"]) | set(cur["vendored"]["builtin"])
+    for o in cur["overlaps"]:
+        for ref in o["dropped"]:
+            (skills if ":" in ref else plugins).add(ref)  # a bare name is a whole plugin
+    return plugins, skills, builtin
+
+
+def curate(plugins, builtin, cur):
+    d_plugins, d_skills, d_builtin = dropped_sets(cur)
+    kept = []
+    for p in plugins:
+        if p["name"] in d_plugins:
+            continue
+        p = dict(p)
+        p["skills"] = [s for s in p["skills"] if f"{p['name']}:{s['name']}" not in d_skills]
+        p["commands"] = [c for c in p["commands"] if f"{p['name']}:{c['name']}" not in d_skills]
+        if p["skills"] or p["agents"] or p["commands"] or p["mcp_servers"]:
+            kept.append(p)
+    return kept, [b for b in builtin if b["name"] not in d_builtin]
+
+
+def overlaps_page(cur, total_plugins, total_skills):
+    out = ["# Left out and why", "", wrap(
+        "The inventory holds every plugin and skill in my setup. The catalog lists only the ones worth keeping: "
+        "where skills overlap, one wins and the rest are dropped. This page records each call."), "",
+        f"Inventory: {total_plugins} plugins, {total_skills} plugin skills.", "",
+        "Back to the [catalog](README.md).", "", "## Overlaps", ""]
+    out += ["| Topic | Winner | Dropped | Why |", "| --- | --- | --- | --- |"]
+    for o in cur["overlaps"]:
+        dropped = ", ".join(f"`{d}`" for d in o["dropped"])
+        out.append(f"| {o['topic']} | `{o['winner']}` | {dropped} | {o['why']} |")
+    out += ["", "## Left out by rule", ""]
+    for key, label, field in (("platform", "Platform and vendor plugins", "plugins"),
+                              ("builtin_platform", "Built-in skills for Claude's own app", "refs"),
+                              ("vendored", "Already vendored in this repo", "plugins"),
+                              ("narrow", "Narrow or author-specific skills", "skills")):
+        names = cur[key][field]
+        if key == "vendored":
+            names = names + cur[key]["skills"] + ["builtin " + b for b in cur[key]["builtin"]]
+        out += [f"### {label}", "", wrap(cur[key]["why"]), "", wrap(", ".join(f"`{n}`" for n in names)), ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
 def cmd_build(_args):
-    plugins = json.loads((CATALOG / "inventory.json").read_text(encoding="utf-8"))
-    builtin = json.loads((CATALOG / "builtin.json").read_text(encoding="utf-8"))
+    all_plugins = json.loads((CATALOG / "inventory.json").read_text(encoding="utf-8"))
+    all_builtin = json.loads((CATALOG / "builtin.json").read_text(encoding="utf-8"))
+    cur = json.loads((CATALOG / "curation.json").read_text(encoding="utf-8"))
+    plugins, builtin = curate(all_plugins, all_builtin, cur)
     slugs = {d[0] for d in DOMAINS}
     missing = [p["name"] for p in plugins if p["name"] not in PLUGIN_DOMAIN]
     missing += [b["name"] for b in builtin if b["name"] not in BUILTIN_DOMAIN]
@@ -302,6 +352,9 @@ def cmd_build(_args):
     for slug, title, scope in DOMAINS:
         ps = [p for p in plugins if PLUGIN_DOMAIN[p["name"]] == slug]
         bs = [b for b in builtin if BUILTIN_DOMAIN[b["name"]] == slug]
+        if not ps and not bs:
+            shutil.rmtree(CATALOG / slug, ignore_errors=True)  # field emptied by curation
+            continue
         rows.append((slug, title, scope, ps, bs))
         page = [f"# {title}", "", wrap(scope), ""]
         page += ["Back to the [catalog](../README.md).", ""]
@@ -322,12 +375,14 @@ def cmd_build(_args):
     idx = [
         "# Catalog",
         "",
-        "The plugins and skills in my Claude setup, grouped by field. Each field page lists its plugins",
-        "with their skills, agents and commands, plus the built-in skills that belong to that field.",
+        "The plugins and skills I keep, grouped by field. Each field page lists its plugins with their",
+        "skills, agents and commands, plus the built-in skills that belong to that field.",
         "",
-        f"{len(plugins)} plugins, {total_s} plugin skills, {len(builtin)} built-in skills, {len(DOMAINS)} fields.",
+        f"{len(plugins)} plugins, {total_s} plugin skills, {len(builtin)} built-in skills, {len(rows)} fields.",
+        f"Out of an inventory of {len(all_plugins)} plugins and {sum(len(p['skills']) for p in all_plugins)} skills:",
+        "[what was left out and why](overlaps.md).",
         "",
-        "They record what exists and who made it. They do not copy the skill files; skills vendored",
+        "The pages record what exists and who made it. They do not copy the skill files; skills vendored",
         "into this repo have their own folders.",
         "",
         "## Fields",
@@ -339,6 +394,8 @@ def cmd_build(_args):
         idx.append(f"| [{title}]({slug}/README.md) | {len(ps)} | {sum(len(p['skills']) for p in ps)} | {len(bs)} | {scope} |")
     idx += ["", "## Plugin index", "", "| Plugin | Field | Version | Author |", "| --- | --- | --- | --- |"]
     by_slug = {d[0]: d[1] for d in DOMAINS}
+    (CATALOG / "overlaps.md").write_text(
+        overlaps_page(cur, len(all_plugins), sum(len(p["skills"]) for p in all_plugins)), encoding="utf-8")
     for p in plugins:
         d = PLUGIN_DOMAIN[p["name"]]
         idx.append(f"| {p['name']} | [{by_slug[d]}]({d}/README.md#{p['name'].lower()}) | {p['version']} | {p['author']} |")
@@ -352,13 +409,13 @@ def cmd_build(_args):
         "npm run format",
         "```",
         "",
-        "`export` rewrites `inventory.json`. `builtin.json` is edited by hand, because built-in skills",
-        "are not on disk. To add a plugin or built-in skill, give it a field in `catalog/tools/catalog.py`;",
-        "`build` stops with a list of anything unmapped.",
+        "`export` rewrites `inventory.json`. `builtin.json` and `curation.json` are edited by hand: built-in",
+        "skills are not on disk, and curation holds the keep-or-drop decisions. To add a plugin or built-in",
+        "skill, give it a field in `catalog/tools/catalog.py`; `build` stops with a list of anything unmapped.",
         "",
     ]
     (CATALOG / "README.md").write_text("\n".join(idx), encoding="utf-8")
-    print(f"built {len(rows)} field pages")
+    print(f"built {len(rows)} field pages: {len(plugins)} plugins, {sum(len(p['skills']) for p in plugins)} skills, {len(builtin)} built-in")
 
 
 def main():
