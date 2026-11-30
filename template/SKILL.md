@@ -3,6 +3,8 @@ name: skill-name
 description: >-
   Does one specific job. Use when the user asks to "phrase one", "phrase two", or describes this
   situation. Trigger with the words a person would actually say.
+metadata:
+  internal: true
 ---
 
 # Skill name
