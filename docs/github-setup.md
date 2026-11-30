@@ -1,5 +1,9 @@
 # GitHub repository settings
 
+Run `bash tools/github-setup.sh` once as a repository admin. It sets the description, topics, features,
+labels, security settings, the ruleset and the Actions permission that release-please needs. The sections
+below explain each part and give the manual route.
+
 Settings that live on GitHub, not in the tree. Apply them once in the repository settings, or with the
 `gh` commands below.
 
@@ -45,3 +49,10 @@ Created already: `skill`, `plugin`, `evals`, `provenance`, `vendored`, `ci`. The
 The repository is private. Before making it public, read [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
 and check each plugin's `THIRD_PARTY.md`: some upstream licenses (Apache-2.0, AGPL-3.0) add conditions
 on redistribution, and a few sources record no license at all.
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) reads the Conventional Commits on `main` and
+keeps a release pull request open. Merging it tags a version, updates [CHANGELOG.md](../CHANGELOG.md) and
+publishes a GitHub release. Release note sections come from `.github/release.yml`. The repository needs
+Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
