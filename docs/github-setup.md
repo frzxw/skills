@@ -29,11 +29,11 @@ push protection, and private vulnerability reporting (the reporting path in
 
 ## Branch protection for `main`
 
-- Require a pull request before merging.
-- Require the checks `lint, validate, evals`, `generated files are current`, `conventional commits`,
-  `actionlint` and `claude plugin validate`.
-- Require branches to be up to date. Block force pushes.
-- Allow squash and rebase merges, not merge commits.
+Import [.github/rulesets/main.json](../.github/rulesets/main.json) under Settings, Rules, Rulesets,
+"Import a ruleset". It requires a pull request, squash or rebase merges, linear history, resolved review
+threads and the five checks from `validate.yml`, and blocks deletion and force pushes. Actions must be
+able to run first: GitHub blocks every job while the account has a failed payment or spending limit, and
+a required check that never runs would block every merge.
 
 ## Labels
 
