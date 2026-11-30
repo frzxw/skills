@@ -6,11 +6,11 @@ This repository is a marketplace of Claude skills, one plugin per field. Read
 ## Commands
 
 ```bash
-python3 -I tools/plugins.py build      # regenerate manifests, plugin READMEs, marketplace
-python3 -I tools/plugins.py validate   # structure, frontmatter, evals, provenance; must show 0 errors
-python3 -I catalog/tools/catalog.py build
-npm run check                          # markdownlint and prettier
-npm run format                         # run after any generator
+npm run generate        # manifests, plugin READMEs, marketplace and catalog, then format
+npm run validate        # structure, frontmatter, evals, provenance; must show 0 errors
+npm run validate:evals  # evals files against schemas/evals.schema.json
+npm run lint:fix        # Biome (JSON, JS) and markdownlint --fix
+npm run check           # everything CI runs
 ```
 
 ## Rules
@@ -23,3 +23,9 @@ npm run format                         # run after any generator
   when to use it, evals, and a provenance row.
 - Do not invent sources, licenses or commit hashes. Look them up or leave the row marked unknown.
 - Commits use Conventional Commits, one concern each. Do not push to `main`; open a pull request.
+
+## Tooling
+
+Biome formats and lints JSON and JS. markdownlint-cli2 checks Markdown (Biome has no stable Markdown
+support and breaks YAML frontmatter, so Markdown is excluded from it). Ruff covers the Python tools.
+Lefthook runs these on commit and runs commitlint on the message.

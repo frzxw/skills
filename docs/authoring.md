@@ -30,7 +30,7 @@ triggering. Write it in the third person, name the job, and include the phrases 
 ## Checks
 
 ```bash
-python3 tools/plugins.py validate
+npm run validate
 npm run check
 ```
 

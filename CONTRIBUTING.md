@@ -12,8 +12,8 @@ Thanks for helping. Read the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 ## Set up
 
 ```bash
-npm install
-pip install pyyaml
+npm install          # installs Biome, markdownlint, commitlint and the Lefthook git hooks
+pip install pyyaml ruff
 ```
 
 ## Add a skill
@@ -30,11 +30,11 @@ pip install pyyaml
 ## Checks
 
 ```bash
-python3 -I tools/plugins.py build
-python3 -I tools/plugins.py validate
-npm run format
-npm run check
+npm run generate   # after changing a generator or a plugin list
+npm run check      # Biome, markdownlint, ruff, plugin validator, evals schema
 ```
+
+Lefthook runs the relevant checks on commit and validates the commit message. `LEFTHOOK=0` skips the hooks.
 
 CI runs the same checks. A pull request merges when they pass.
 

@@ -30,7 +30,8 @@ push protection, and private vulnerability reporting (the reporting path in
 ## Branch protection for `main`
 
 - Require a pull request before merging.
-- Require the checks `plugins and skills`, `claude plugin validate`, `markdownlint` and `prettier`.
+- Require the checks `lint, validate, evals`, `generated files are current`, `conventional commits`,
+  `actionlint` and `claude plugin validate`.
 - Require branches to be up to date. Block force pushes.
 - Allow squash and rebase merges, not merge commits.
 

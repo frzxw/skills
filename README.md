@@ -1,7 +1,5 @@
 # skills
 
-[![Validate](https://github.com/frzxw/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/frzxw/skills/actions/workflows/validate.yml)
-[![Docs](https://github.com/frzxw/skills/actions/workflows/docs.yml/badge.svg)](https://github.com/frzxw/skills/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Agent skills for designers, engineers and video makers, packaged as Claude Code plugins, one per field.
@@ -75,7 +73,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUC
 through [SECURITY.md](SECURITY.md). Agents working in this repository should read [AGENTS.md](AGENTS.md).
 
 ```bash
-npm install && pip install pyyaml
-python3 tools/plugins.py validate
-npm run check
+npm install            # tooling and git hooks (Lefthook)
+pip install pyyaml ruff
+npm run check          # Biome, markdownlint, ruff, plugin validator, evals schema
 ```
