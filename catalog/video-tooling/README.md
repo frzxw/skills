@@ -10,7 +10,7 @@ Back to the [catalog](../README.md).
 | ----------------------------------------------- | ------ | ------ | -------- |
 | [hyperframes](#hyperframes)                     | 9      | 0      | 0        |
 | [remotion](#remotion)                           | 12     | 0      | 0        |
-| [remotion-agent-skills](#remotion-agent-skills) | 7      | 0      | 0        |
+| [remotion-agent-skills](#remotion-agent-skills) | 5      | 0      | 0        |
 
 ### hyperframes
 
@@ -70,15 +70,10 @@ remotion plugin removed.
 
 v0.2.0 · phamthanhnghia · installed from: My uploads
 
-Skills (7):
+Skills (5):
 
 - `remotion-agent-skills:hyperframes-to-remotion`: Migration workflow from HyperFrames to Remotion: convert
   HyperFrames HTML compositions to React Remotion code.
-- `remotion-agent-skills:remotion-animation`: All animation knowledge for Remotion. Atomic motion rules
-  using interpolate/spring, multi-phase scene blueprints, scene transitions, and broader motion-design
-  techniques.
-- `remotion-agent-skills:remotion-core`: The Remotion composition contract. Use for composition structure,
-  useCurrentFrame, useVideoConfig, interpolate, spring, Sequence, Series, OffthreadVideo, Audio, Img…
 - `remotion-agent-skills:remotion-creative`: Non-animation creative direction for Remotion videos. Use for
   design spec handling, palettes, typography, narration, beat planning, and composition patterns.
 - `remotion-agent-skills:remotion-data-viz`: Data visualization and infographics for Remotion. Use for

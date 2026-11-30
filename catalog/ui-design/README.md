@@ -1,6 +1,7 @@
 # UI and UX design
 
-Design systems, anti-slop frontend design, UX writing, accessibility, Figma and motion for interfaces.
+Anti-slop frontend design, UX writing, accessibility, design handoff and research, and motion for
+interfaces.
 
 Back to the [catalog](../README.md).
 
@@ -8,15 +9,10 @@ Back to the [catalog](../README.md).
 
 | Plugin                                          | Skills | Agents | Commands |
 | ----------------------------------------------- | ------ | ------ | -------- |
-| [design](#design)                               | 7      | 0      | 0        |
-| [design-engineering](#design-engineering)       | 20     | 0      | 0        |
-| [design-taste-frontend](#design-taste-frontend) | 1      | 0      | 0        |
-| [figma](#figma)                                 | 17     | 0      | 0        |
-| [frontend-design](#frontend-design)             | 1      | 0      | 0        |
+| [design](#design)                               | 3      | 0      | 0        |
+| [design-engineering](#design-engineering)       | 18     | 0      | 0        |
 | [impeccable](#impeccable)                       | 1      | 5      | 0        |
-| [ui-taste](#ui-taste)                           | 1      | 0      | 0        |
 | [ui-ux-pro-max](#ui-ux-pro-max)                 | 1      | 0      | 0        |
-| [unslop](#unslop)                               | 1      | 0      | 0        |
 | [ux-system-principles](#ux-system-principles)   | 8      | 0      | 0        |
 | [web-design-guidelines](#web-design-guidelines) | 1      | 0      | 0        |
 
@@ -27,19 +23,13 @@ synthesis, and dev handoff. From exploration to pixel-perfect specs.
 
 v1.2.0 · Anthropic · installed from: Plugin directory
 
-Skills (7):
+Skills (3):
 
-- `design:accessibility-review`: Run a WCAG 2.1 AA accessibility audit on a design or page. Trigger with
-  "audit accessibility", "check a11y", "is this accessible?", or when reviewing a design for color…
-- `design:design-critique`: Get structured design feedback on usability, hierarchy, and consistency.
 - `design:design-handoff`: Generate developer handoff specs from a design. Use when a design is ready for
   engineering and needs a spec sheet covering layout, design tokens, component props…
-- `design:design-system`: Audit, document, or extend your design system. Use when checking for naming
-  inconsistencies or hardcoded values across components, writing documentation for a…
 - `design:research-synthesis`: Synthesize user research into themes, insights, and recommendations.
 - `design:user-research`: Plan, conduct, and synthesize user research. Trigger with "user research plan",
   "interview guide", "usability test", "survey design", "research questions", or when the…
-- `design:ux-copy`: Write or review UX copy — microcopy, error messages, empty states, CTAs.
 
 MCP servers: `asana`, `atlassian`, `figma`, `gmail`, `google calendar`, `intercom`, `linear`, `notion`,
 `slack`
@@ -51,7 +41,7 @@ design review. Based on Emil Kowalski's skills.
 
 v0.1.0 · Emil Kowalski · [source](https://github.com/emilkowalski/skills) · MIT · installed from: My uploads
 
-Skills (20):
+Skills (18):
 
 - `design-engineering:animate-expo`: Build animations in React Native and Expo, making the decisions in the
   order that determines whether they feel right — should it animate, which thread it runs on, which…
@@ -64,10 +54,6 @@ Skills (20):
   animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in
 - `design-engineering:apple-design`: Apple's approach to interface design and fluid, physical motion,
   translated for the web.
-- `design-engineering:ask-emil`: Ask which skill or flow fits your situation. A router over the skills in
-  this repo.
-- `design-engineering:ask-sonner`: Guide to Sonner, the React toast library — install and wire up the
-  Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting…
 - `design-engineering:break-ui`: Try to break a piece of UI by feeding it worst-case data — long names,
   unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels…
 - `design-engineering:choreograph`: Coordinate several elements that animate together — decide what moves,
@@ -94,73 +80,6 @@ Skills (20):
   from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.
 - `design-engineering:write-swift`: How to write modern Swift well — modeling with value types, Swift 6
   data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task…
-
-### design-taste-frontend
-
-tasteskill: anti-slop frontend design skill for professional company websites (Leonxlnx/taste-skill).
-
-v0.1.0 · Personal clone · installed from: My uploads
-
-Skills (1):
-
-- `design-taste-frontend:design-taste-frontend`: tasteskill 2.5.1, the anti-slop frontend skill. Builds
-  professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one
-  system…
-
-### figma
-
-Plugin that includes the Figma MCP server and Skills for common workflows
-
-v2.2.211 · Figma · installed from: Plugin directory
-
-Skills (17):
-
-- `figma:figma-3d-transforms`: Add or edit 3D transforms — depth, perspective, z-axis rotation, tilt,
-  isometric, and parallax looks that flat 2D rotation cannot express.
-- `figma:figma-code-connect`: Creates and maintains Figma Code Connect template files that map Figma
-  components to code snippets.
-- `figma:figma-code-workflows`: Import or upload local HTML or project files into Figma, choose editable
-  Design frames, runnable Code Layers or standalone Code (also known as Make), and repair imported…
-- `figma:figma-create-new-file`: Always use this skill when the user wants to create a new Figma Design,
-  FigJam, or Slides file. You MUST invoke this skill BEFORE every `create_new_file` tool call.
-- `figma:figma-design-to-code`: **MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the
-  `get_design_context` Figma MCP tool.
-- `figma:figma-generate-design`: Use this skill alongside figma-use when the task involves translating an
-  application page, view, or multi-section layout into Figma.
-- `figma:figma-generate-diagram`: MANDATORY prerequisite — load this skill BEFORE every `generate_diagram`
-  tool call. NEVER call `generate_diagram` directly without loading this skill first.
-- `figma:figma-generate-library`: Build or update a professional-grade design system in Figma from a
-  codebase.
-- `figma:figma-generative-plugins`: **MANDATORY prerequisite** — load this skill before calling
-  `create_generative_plugin` or `update_generative_plugin`.
-- `figma:figma-implement-motion`: Translates Figma motion and animations into production-ready application
-  code.
-- `figma:figma-shaders`: **MANDATORY prerequisite** — load this skill before calling `create_shader` or
-  `update_shader`.
-- `figma:figma-spec`: This skill is required to create, read, edit, review, or comment on Figma specs.
-- `figma:figma-swiftui`: SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS,
-  iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design…
-- `figma:figma-use-figjam`: This skill helps agents use Figma's use_figma MCP tool in the FigJam context.
-  Can be used alongside figma-use which has foundational context for using the use_figma tool.
-- `figma:figma-use-motion`: Motion / animation context for the `use_figma` MCP tool — animating Figma nodes
-  via manual keyframes, animation styles, easing, and timeline duration.
-- `figma:figma-use-slides`: This skill helps agents use Figma's use_figma MCP tool in the Slides context.
-  Can be used alongside figma-use which has foundational context for using the use_figma tool.
-- `figma:figma-use`: **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool
-  call. NEVER call `use_figma` directly without loading this skill first.
-
-MCP servers: `figma`
-
-### frontend-design
-
-Frontend design skill for UI/UX implementation
-
-v1.1.1 · Anthropic · installed from: Plugin directory
-
-Skills (1):
-
-- `frontend-design:frontend-design`: Guidance for distinctive, intentional visual design when building new
-  UI or reshaping an existing one.
 
 ### impeccable
 
@@ -189,18 +108,6 @@ Agents (5):
 
 Hook events: `PostToolUse`, `SessionStart`, `Stop`
 
-### ui-taste
-
-UIZZE anti-slop UI skill: ground interfaces in real screens, design contract, finish gate (cloned from UIZZE
-anti-ui-slop).
-
-v0.1.0 · Personal clone · installed from: My uploads
-
-Skills (1):
-
-- `ui-taste:ui-taste`: Stop coding agents from shipping generic UI. Use UIZZE's 800,000+ real web and iOS
-  screens to build product-specific interfaces, define a design contract, cover required…
-
 ### ui-ux-pro-max
 
 UI/UX design intelligence for web, mobile and desktop, with searchable style, palette and font data
@@ -212,16 +119,6 @@ Skills (1):
 
 - `ui-ux-pro-max:ui-ux-pro-max`: UI/UX design intelligence for web, mobile, and desktop. This skill should
   be used when designing, building, reviewing, or fixing interfaces, including pages, components…
-
-### unslop
-
-Turns vibecoded, AI-looking UI into a designed interface with its own character
-
-Damir Sokolovsky · [source](https://github.com/heydamir/unslop) · CC-BY-4.0 · installed from: My uploads
-
-Skills (1):
-
-- `unslop:unslop`: Turns vibecoded, AI-looking UI into a designed interface with its own character.
 
 ### ux-system-principles
 
@@ -263,12 +160,3 @@ Skills (1):
 - `web-design-guidelines:web-design-guidelines`: Review UI code for Web Interface Guidelines compliance. Use
   when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site
   against…
-
-## Built-in skills
-
-Skills that ship with Claude itself, not with a plugin.
-
-- `frontend-design`: Guidance for distinctive, intentional visual design when building new UI or reshaping
-  an existing one.
-- `web-artifacts-builder`: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts
-  using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).

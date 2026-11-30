@@ -10,12 +10,8 @@ Back to the [catalog](../README.md).
 | --------------------------------------------------- | ------ | ------ | -------- |
 | [anidoodle](#anidoodle)                             | 1      | 0      | 0        |
 | [animation](#animation)                             | 14     | 0      | 0        |
-| [claude-animated-shorts](#claude-animated-shorts)   | 1      | 0      | 0        |
 | [claude-animation-skills](#claude-animation-skills) | 10     | 0      | 0        |
-| [flat-vector-explainer](#flat-vector-explainer)     | 1      | 0      | 0        |
 | [gsap-skills](#gsap-skills)                         | 8      | 0      | 0        |
-| [papercraft](#papercraft)                           | 1      | 0      | 0        |
-| [rossark-motion-skill](#rossark-motion-skill)       | 1      | 0      | 0        |
 | [svg-animation](#svg-animation)                     | 2      | 0      | 0        |
 
 ### anidoodle
@@ -69,18 +65,6 @@ Skills (14):
 - `animation:twelve-principles`: Animation theory covering the 12 principles of animation and timing
   guidance. Use when designing motion, choosing easing approaches, or improving animation quality.
 
-### claude-animated-shorts
-
-Cloned from github.com/mromidev
-
-v0.1.0 · mromidev · MIT · installed from: My uploads
-
-Skills (1):
-
-- `claude-animated-shorts:cartoon-3d-short`: Make a ~55-70 s vertical cartoon story short in the "2D
-  characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D
-  town/world…
-
 ### claude-animation-skills
 
 Ten Claude Code skills that make animations for reels, no footage needed: low-poly, minecraft, kurzgesagt,
@@ -111,20 +95,6 @@ Skills (10):
 - `claude-animation-skills:zach-d-films`: Makes a 3D cartoon "what if" explainer short (9:16) in the style
   of Zack D. Films-type videos, entirely in code with three.js.
 
-### flat-vector-explainer
-
-Plan and build original flat-vector animated explainer videos with SVG, per-frame GSAP, Remotion/HyperFrames
-and ElevenLabs. Draft, not yet validated by a real render. Includes the product-routine recipe (formerly
-render-flat-vector-explainer).
-
-v0.2.0 · Personal · installed from: My uploads
-
-Skills (1):
-
-- `flat-vector-explainer:flat-vector-explainer`: Plans and builds original flat-vector animated explainer
-  videos (the register of Kurzgesagt-style science channels, Indonesian "Kok Bisa" style
-  question-and-answer…
-
 ### gsap-skills
 
 Official GSAP skills for Claude, Cursor, and other AI agents — animations, timelines, ScrollTrigger,
@@ -149,29 +119,6 @@ Skills (8):
   nesting, playback.
 - `gsap-skills:gsap-utils`: Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate,
   random, snap, toArray, wrap, pipe.
-
-### papercraft
-
-Cloned from github.com/xikhar/papercraft
-
-v0.1.0 · xikhar · MIT · installed from: My uploads
-
-Skills (1):
-
-- `papercraft:papercraft`: Builds games, interactive scenes, web pages, animations and videos (any format:
-  16:9, a vertical 9:16 Reel, square, 4K) in a handcrafted pop-up book papercraft style…
-
-### rossark-motion-skill
-
-Cloned from github.com/rossark0
-
-v0.1.0 · rossark0 · MIT · installed from: My uploads
-
-Skills (1):
-
-- `rossark-motion-skill:rossark-motion-skill`: Bring anything drawn to life with calm, believable motion. It
-  covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting
-  (landing…
 
 ### svg-animation
 
