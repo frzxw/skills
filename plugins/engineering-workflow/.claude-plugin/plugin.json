@@ -1,0 +1,13 @@
+{
+  "name": "engineering-workflow",
+  "version": "0.1.0",
+  "description": "Engineering process skills: test-driven development, systematic debugging, planning and review, git conventions, Playwright testing and library documentation lookup.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/skills/tree/main/plugins/engineering-workflow",
+  "repository": "https://github.com/frzxw/skills",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["tdd", "debugging", "git", "playwright", "review"]
+}
