@@ -64,19 +64,14 @@ jobs:
           restore-keys: lychee-
       - uses: lycheeverse/lychee-action@v2
         with:
-          # Only the family's own markdown is link-checked. Adopted-as-is
-          # skills are vendored verbatim and their internal links point
-          # at upstream layouts; --exclude-path proved a no-op against
-          # glob inputs, so the input list is positive instead: root and
-          # refined skills in full, plus the attribution README of every
-          # adopted folder.
+          # Original and curated Markdown only. Vendored skills keep upstream links that
+          # point at upstream layouts, so they are not checked.
           args: >-
             --no-progress --cache
-            "README.md"
-            "humanizer/**/*.md"
-            "git-conventions/**/*.md"
-            "playwright/*.md"
-            "playwright/licenses/*.md"
-            "*/README.md"
-            "skills/superpowers/*/README.md"
+            --exclude-path plugins/engineering-workflow/skills
+            --exclude-path plugins/ui-design/skills
+            --exclude-path plugins/skill-authoring/skills
+            --exclude-path plugins/research-and-writing/skills/caveman
+            "*.md" "docs/**/*.md" "template/**/*.md" "catalog/**/*.md" "plugins/*/README.md"
+            "plugins/*/THIRD_PARTY.md" "plugins/*/skills/*/SKILL.md"
           fail: true
