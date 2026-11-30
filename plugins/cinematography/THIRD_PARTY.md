@@ -1,0 +1,36 @@
+# THIRD_PARTY
+
+| skill                            | repo                                        | commit  | lisensi      |
+| -------------------------------- | ------------------------------------------- | ------- | ------------ |
+| camera-movement                  | original                                    | -       | kit-original |
+| shot-size                        | original                                    | -       | kit-original |
+| camera-angle                     | original                                    | -       | kit-original |
+| lens-and-dof                     | arjun988/blender-skills                     | -       | MIT          |
+| focal-point-thirds               | iart-ai/motion-design-skills                | -       | MIT          |
+| depth-layers                     | iart-ai/motion-design-skills                | -       | MIT          |
+| safe-areas                       | iart-ai/motion-design-skills                | -       | MIT          |
+| enter-exit-direction             | iart-ai/motion-design-skills                | -       | MIT          |
+| staging-one-action               | videozero/skills                            | -       | Apache-2.0   |
+| composition-plan                 | iart-ai/motion-design-skills                | b85e50c | MIT          |
+| blender-camera                   | arjun988/blender-skills                     | 904f095 | MIT          |
+| threejs-camera-lenses            | mengto/skills                               | 93b6c19 | MIT          |
+| threejs-camera-controls-and-rigs | linegel/threejs-complete-set-of-skill       | e3c9563 | ISC          |
+| scene-to-shots                   | genvid-holdings/agent-skills                | 79ad663 | Apache-2.0   |
+| three-point-lighting             | arjun988/blender-skills                     | -       | MIT          |
+| light-types                      | arjun988/blender-skills                     | -       | MIT          |
+| color-temperature                | arjun988/blender-skills                     | -       | MIT          |
+| low-key-mood                     | arjun988/blender-skills                     | -       | MIT          |
+| motivated-light                  | original                                    | -       | kit-original |
+| blender-lighting                 | arjun988/blender-skills                     | 904f095 | MIT          |
+| blender-lookdev                  | arjun988/blender-skills                     | 904f095 | MIT          |
+| threejs-lighting                 | cloudai-x/threejs-skills                    | 0e18186 | MIT          |
+| threejs-materials-lighting       | gamedev-skills/awesome-gamedev-agent-skills | fe33206 | Apache-2.0   |
+| threejs-exposure-color-grading   | linegel/threejs-complete-set-of-skill       | e3c9563 | ISC          |
+| blender-light-and-render         | scenario-labs/skills                        | 0a105d2 | MIT          |
+| cinematography-guide             | original                                    | -       | kit-original |
+
+Catatan: skill diganti nama dan sebagian isinya diringkas; teori yang diekstrak ke skill kecil diganti
+penunjuk. Daftar perubahan di CHANGELOG.md.
+'original' berarti teks ditulis untuk kit ini dari tata bahasa film standar. Angka retensi di skill cerita
+adalah klaim sumber, belum diverifikasi.
+Pada `fire-smoke-vfx` baris description diberi tanda kutip agar YAML valid.
