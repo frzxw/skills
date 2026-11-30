@@ -2,11 +2,11 @@
   "description": "A collection of agent skills, with docs tooling.",
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "ajv-cli": "^5.0.0",
     "lefthook": "^2.2.4",
-    "markdownlint-cli2": "^0.20.0"
+    "markdownlint-cli2": "^0.24.2"
   },
   "engines": {
     "node": ">=18"
