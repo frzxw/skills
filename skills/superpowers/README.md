@@ -16,11 +16,11 @@ finishing-a-development-branch, receiving-code-review,
 requesting-code-review, subagent-driven-development,
 systematic-debugging, test-driven-development,
 using-git-worktrees, using-superpowers,
-verification-before-completion, writing-plans, writing-skills.
+verification-before-completion, writing-plans.
 
-Known collision: writing-skills overlaps the adopted
-skill-creator at the repository root; both stay until one of
-them is revised. Several family skills on the refine roster
+Removed: writing-skills, deleted on 30 November 2026 because it
+overlapped the adopted skill-creator at the repository root, which
+won on its eval tooling (see catalog/overlaps.md). Several family skills on the refine roster
 (writing-specs, test-engineering, root-cause-debugging,
 agent-delegation) draw on skills in this set as sources; when
 a refined version ships, its adopted source stays here as the

@@ -33,7 +33,6 @@ format so any compatible agent can install a folder as-is.
 | [using-superpowers](skills/superpowers/using-superpowers/)                           | adopted | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation. Adopted as-is from obra/superpowers (MIT).                                           |
 | [verification-before-completion](skills/superpowers/verification-before-completion/) | adopted | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs -. Adopted as-is from obra/superpowers (MIT).                                                  |
 | [writing-plans](skills/superpowers/writing-plans/)                                   | adopted | Use when you have a spec or requirements for a multi-step task, before touching code Adopted as-is from obra/superpowers (MIT).                                                               |
-| [writing-skills](skills/superpowers/writing-skills/)                                 | adopted | Use when creating new skills, editing existing skills, or verifying skills work before deployment Adopted as-is from obra/superpowers (MIT).                                                  |
 
 ## Catalog
 
