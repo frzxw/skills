@@ -1,58 +1,68 @@
 # GitHub repository settings
 
-Run `bash tools/github-setup.sh` once as a repository admin. It sets the description, topics, features,
-labels, security settings, the ruleset and the Actions permission that release-please needs. The sections
-below explain each part and give the manual route.
+These settings live on GitHub, not in the tree. Run `bash tools/github-setup.sh` as a repository admin with
+the GitHub CLI signed in. The script is safe to run again: it updates the rulesets in place and replaces the
+topic list. Run it after `main` holds the final history and CI has run once, because the rulesets require
+those checks.
 
-Settings that live on GitHub, not in the tree. Apply them once in the repository settings, or with the
-`gh` commands below.
+## What the script sets
 
-## About box
+| Area            | Setting                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| About           | Description with the live skill count, website `https://skills.sh/frzxw/skills`, 13 topics     |
+| Features        | Issues and Discussions on. Wiki and Projects off                                               |
+| Merging         | Squash only, title and body taken from the pull request, auto-merge, update branch, delete head branches after merge |
+| Labels          | One `plugin: <name>` label per plugin, plus `skill`, `evals`, `provenance`, `vendored`, `ci`, `skip-changelog` |
+| Security        | Dependabot alerts and security updates, secret scanning, push protection, private vulnerability reporting |
+| Rulesets        | `main protection` and `develop protection`, from `.github/rulesets/`                           |
+| Actions         | Read-only default token, allowed to open pull requests (release-please needs it)               |
 
-- Description: Claude skills and plugins organised by field: video, 3D, animation, engineering, UI
-  design and writing. Every skill has evals and a recorded source and license.
-- Topics: `agent-skills`, `claude-code`, `claude-code-plugin`, `claude-skills`, `plugin-marketplace`,
-  `skill-evals`, `video-production`, `blender`, `threejs`, `llm`
-- Features on: Issues, Discussions. Off: Wiki.
+## Branch protection
 
-```bash
-gh repo edit frzxw/skills \
-  --description "Claude skills and plugins organised by field: video, 3D, animation, engineering, \
-UI design and writing. Every skill has evals and a recorded source and license." \
-  --enable-discussions --enable-wiki=false --delete-branch-on-merge
-gh repo edit frzxw/skills --add-topic agent-skills --add-topic claude-code --add-topic claude-code-plugin \
-  --add-topic claude-skills --add-topic plugin-marketplace --add-topic skill-evals \
-  --add-topic video-production --add-topic blender --add-topic threejs --add-topic llm
-```
+Both rulesets block deletion and force pushes, require a pull request with resolved review threads, allow
+squash merges only, and require these checks to pass on an up-to-date branch: `lint, validate, evals`,
+`generated files are current`, `conventional commits`, `actionlint` and `claude plugin validate`. `main` also
+requires linear history. Reviews are not required, so a sole maintainer can merge after the checks pass.
+Raise `required_approving_review_count` in the JSON files when there is a second maintainer.
 
-## Security
+## Branches
 
-Settings, Code security: enable Dependabot alerts, Dependabot security updates, secret scanning with
-push protection, and private vulnerability reporting (the reporting path in
-[SECURITY.md](../SECURITY.md) depends on it).
+- `main`: released work. It changes only through pull requests, and release-please reads it.
+- `develop`: where feature branches merge. Dependabot targets it.
+- `experimental`: not covered by a ruleset.
 
-## Branch protection for `main`
-
-- Require a pull request before merging.
-- Require the checks `lint, validate, evals`, `generated files are current`, `conventional commits`,
-  `actionlint` and `claude plugin validate`.
-- Require branches to be up to date. Block force pushes.
-- Allow squash and rebase merges, not merge commits.
-
-## Labels
-
-Created already: `skill`, `plugin`, `evals`, `provenance`, `vendored`, `ci`. The defaults `bug`,
-`enhancement`, `documentation` and `question` stay.
-
-## Visibility
-
-The repository is private. Before making it public, read [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
-and check each plugin's `THIRD_PARTY.md`: some upstream licenses (Apache-2.0, AGPL-3.0) add conditions
-on redistribution, and a few sources record no license at all.
+Whether `develop` becomes the default branch is a separate choice. While `main` is the default, the About
+box, README and skills.sh read from `main`.
 
 ## Releases
 
 [release-please](https://github.com/googleapis/release-please) reads the Conventional Commits on `main` and
-keeps a release pull request open. Merging it tags a version, updates [CHANGELOG.md](../CHANGELOG.md) and
-publishes a GitHub release. Release note sections come from `.github/release.yml`. The repository needs
-Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+keeps a release pull request open. Merging it tags `vX.Y.Z`, updates [CHANGELOG.md](../CHANGELOG.md) and
+publishes a GitHub release. While the version is below 1.0.0, `feat` raises the minor number and `fix` the
+patch number. A breaking change (`type!:` or a `BREAKING CHANGE:` footer) raises the minor number until 1.0.0
+and the major number after it. Do not create tags or releases by hand.
+
+Pull requests opened with the default `GITHUB_TOKEN` do not start CI, so the required checks would never
+report on the release pull request. Create a fine-grained personal access token for this repository with
+Contents and Pull requests set to read and write, and store it as the Actions secret `RELEASE_PLEASE_TOKEN`:
+
+```bash
+gh secret set RELEASE_PLEASE_TOKEN --repo frzxw/skills
+```
+
+Without the secret the workflow still runs, but you must close and reopen the release pull request to start
+its checks.
+
+## skills.sh
+
+Listing is automatic: the repository appears on [skills.sh](https://skills.sh) after someone installs it with
+`npx skills add frzxw/skills`. `skills.sh.json` at the root only groups the page by plugin; `npm run generate`
+rebuilds it. `template/SKILL.md` carries `metadata.internal: true` so the skills CLI does not list it.
+
+## Manual steps
+
+GitHub offers no API for these:
+
+- Upload a social preview image (1280 x 640) under Settings, General.
+- Create Discussions categories under the Discussions tab.
+- Enable the Sponsor button only if you want one: add `.github/FUNDING.yml`.

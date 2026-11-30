@@ -7,7 +7,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "blender-blockout",
@@ -83,7 +83,7 @@
     "repository": "https://github.com/alexgreensh/anidoodle",
     "homepage": "https://github.com/alexgreensh/anidoodle",
     "license": "Apache-2.0",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "anidoodle",
@@ -103,7 +103,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "anticipation-follow-through",
@@ -175,7 +175,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "blender-camera",
@@ -291,7 +291,7 @@
     "repository": "",
     "homepage": "",
     "license": "MIT",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "cartoon-3d-short",
@@ -311,7 +311,7 @@
     "repository": "https://github.com/artemnovitckii/claude-animation-skills",
     "homepage": "https://novitckii.com/resources/animation-skills/",
     "license": "MIT",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "breakdown",
@@ -803,7 +803,7 @@
     "repository": "https://github.com/emilkowalski/skills",
     "homepage": "https://aiforui.dev/skills",
     "license": "MIT",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "animate-expo",
@@ -899,7 +899,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "design-taste-frontend",
@@ -919,7 +919,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "a-roll-b-roll",
@@ -1315,7 +1315,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "flat-vector-explainer",
@@ -1390,7 +1390,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "gsap-core",
@@ -1458,7 +1458,7 @@
     "repository": "",
     "homepage": "",
     "license": "Apache-2.0",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "figma",
@@ -1510,7 +1510,7 @@
     "repository": "https://github.com/pbakaus/impeccable",
     "homepage": "https://impeccable.style",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "impeccable",
@@ -1551,7 +1551,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "chart-choice",
@@ -1811,7 +1811,7 @@
     "repository": "",
     "homepage": "",
     "license": "MIT",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "papercraft",
@@ -2078,7 +2078,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "hyperframes-to-remotion",
@@ -2236,7 +2236,7 @@
     "repository": "",
     "homepage": "",
     "license": "MIT",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "rossark-motion-skill",
@@ -2271,7 +2271,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "cash-the-promise",
@@ -2458,7 +2458,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "audio-hierarchy",
@@ -2687,7 +2687,7 @@
     "repository": "",
     "homepage": "",
     "license": "MIT (svg-animation); AGPL-3.0 (svg-character-animation); see LICENSE in each skill folder",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "svg-animation",
@@ -2726,7 +2726,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "ui-taste",
@@ -2746,7 +2746,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "ui-ux-pro-max",
@@ -2766,7 +2766,7 @@
     "repository": "",
     "homepage": "https://github.com/heydamir/unslop",
     "license": "CC-BY-4.0",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "unslop",
@@ -2858,7 +2858,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "accessibility-first",
@@ -3156,7 +3156,7 @@
     "repository": "",
     "homepage": "",
     "license": "SEE LICENSE IN THIRD_PARTY.md",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "blender-simulation-workflow",
@@ -3196,7 +3196,7 @@
     "repository": "",
     "homepage": "",
     "license": "",
-    "installed_from": "My uploads",
+    "installed_from": "Local upload",
     "skills": [
       {
         "name": "web-design-guidelines",

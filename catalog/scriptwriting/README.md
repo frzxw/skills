@@ -14,7 +14,7 @@ Back to the [catalog](../README.md).
 
 Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (22):
 

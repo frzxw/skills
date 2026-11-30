@@ -1,7 +1,7 @@
 # Left out and why
 
-The inventory holds every plugin and skill in my setup. The catalog lists only the ones worth keeping: where
-skills overlap, one wins and the rest are dropped. This page records each call.
+The inventory holds every plugin and skill that was considered. The catalog lists only the ones worth
+keeping: where skills overlap, one wins and the rest are dropped. This page records each call.
 
 Inventory: 60 plugins, 494 plugin skills.
 

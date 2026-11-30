@@ -14,7 +14,7 @@ Back to the [catalog](../README.md).
 
 Data graphics: charts, infographics, maps and data motion with honest scales.
 
-v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: My uploads
+v1.0.0 · frzxw · SEE LICENSE IN THIRD_PARTY.md · installed from: Local upload
 
 Skills (7):
 
