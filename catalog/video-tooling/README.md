@@ -6,11 +6,11 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                                          | Skills | Agents | Commands |
-| ----------------------------------------------- | ------ | ------ | -------- |
-| [hyperframes](#hyperframes)                     | 9      | 0      | 0        |
-| [remotion](#remotion)                           | 12     | 0      | 0        |
-| [remotion-agent-skills](#remotion-agent-skills) | 5      | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [hyperframes](#hyperframes) | 9 | 0 | 0 |
+| [remotion](#remotion) | 12 | 0 | 0 |
+| [remotion-agent-skills](#remotion-agent-skills) | 5 | 0 | 0 |
 
 ### hyperframes
 

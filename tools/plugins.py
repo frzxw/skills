@@ -7,8 +7,9 @@
 The rules come from two places: the plugin-structure guidance (manifest in .claude-plugin/, components at
 the plugin root, kebab-case names, semver) and skill-creator (name and description frontmatter, a
 description that says when to use the skill, a lean SKILL.md, no stray docs inside a skill folder).
-Run `npm run format` after `build`.
+Run `npm run generate` instead of `build` alone: it also formats the output.
 """
+
 import json
 import re
 import sys
@@ -26,27 +27,97 @@ LICENSE_FIELD = "SEE LICENSE IN THIRD_PARTY.md"
 
 # name: (version, category, description, keywords)
 META = {
-    "scriptwriting": ("1.0.0", "video", "Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.", ["script", "storyboard", "hook", "video"]),
-    "editorial": ("1.0.0", "video", "Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.", ["editing", "cuts", "pacing", "video"]),
-    "cinematography": ("1.0.0", "video", "Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.", ["camera", "lighting", "blender", "threejs"]),
-    "sound-design": ("1.0.0", "video", "Sound for video: cue maps, SFX, music, mix, loudness and licensing.", ["sound", "sfx", "mix", "audio"]),
-    "visual-effects": ("1.0.0", "video", "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.", ["vfx", "shaders", "particles", "threejs"]),
-    "3d-scenes": ("1.0.0", "video", "3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures and sky.", ["blender", "threejs", "3d", "environment"]),
-    "animation": ("1.0.0", "video", "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.", ["animation", "easing", "motion"]),
-    "infographics": ("1.0.0", "data", "Data graphics: charts, infographics, maps and data motion with honest scales.", ["charts", "infographics", "dataviz"]),
-    "engineering-workflow": ("0.1.0", "development", "Engineering process skills: test-driven development, systematic debugging, planning and review, git conventions, Playwright testing and library documentation lookup.", ["tdd", "debugging", "git", "playwright", "review"]),
-    "ui-design": ("0.1.0", "design", "UI design skills: distinctive frontend design, design-system audits and web artifact building.", ["frontend", "design-system", "artifacts"]),
-    "skill-authoring": ("0.1.0", "development", "Skills for building skills: create, improve and evaluate Claude skills.", ["skills", "evals", "authoring"]),
-    "research-and-writing": ("0.1.0", "productivity", "Prose skills: remove AI-writing patterns and answer tersely.", ["writing", "humanizer", "style"]),
+    "scriptwriting": (
+        "1.0.0",
+        "video",
+        "Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.",
+        ["script", "storyboard", "hook", "video"],
+    ),
+    "editorial": (
+        "1.0.0",
+        "video",
+        "Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.",
+        ["editing", "cuts", "pacing", "video"],
+    ),
+    "cinematography": (
+        "1.0.0",
+        "video",
+        "Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.",
+        ["camera", "lighting", "blender", "threejs"],
+    ),
+    "sound-design": (
+        "1.0.0",
+        "video",
+        "Sound for video: cue maps, SFX, music, mix, loudness and licensing.",
+        ["sound", "sfx", "mix", "audio"],
+    ),
+    "visual-effects": (
+        "1.0.0",
+        "video",
+        "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.",
+        ["vfx", "shaders", "particles", "threejs"],
+    ),
+    "3d-scenes": (
+        "1.0.0",
+        "video",
+        "3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures and sky.",
+        ["blender", "threejs", "3d", "environment"],
+    ),
+    "animation": (
+        "1.0.0",
+        "video",
+        "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.",
+        ["animation", "easing", "motion"],
+    ),
+    "infographics": (
+        "1.0.0",
+        "data",
+        "Data graphics: charts, infographics, maps and data motion with honest scales.",
+        ["charts", "infographics", "dataviz"],
+    ),
+    "engineering-workflow": (
+        "0.1.0",
+        "development",
+        "Engineering process skills: test-driven development, systematic debugging, planning and review, git conventions, Playwright testing and library documentation lookup.",
+        ["tdd", "debugging", "git", "playwright", "review"],
+    ),
+    "ui-design": (
+        "0.1.0",
+        "design",
+        "UI design skills: distinctive frontend design, design-system audits and web artifact building.",
+        ["frontend", "design-system", "artifacts"],
+    ),
+    "skill-authoring": (
+        "0.1.0",
+        "development",
+        "Skills for building skills: create, improve and evaluate Claude skills.",
+        ["skills", "evals", "authoring"],
+    ),
+    "research-and-writing": (
+        "0.1.0",
+        "productivity",
+        "Prose skills: remove AI-writing patterns and answer tersely.",
+        ["writing", "humanizer", "style"],
+    ),
 }
 
 # Provenance for plugins assembled from vendored skills. The eight personal plugins ship their own table.
 # skill: (repo, source path, taken, license, license file relative to the skill folder or "-")
 SUPERPOWERS = [
-    "brainstorming", "diagnosing-superpowers", "dispatching-parallel-agents", "executing-plans",
-    "finishing-a-development-branch", "receiving-code-review", "requesting-code-review",
-    "subagent-driven-development", "systematic-debugging", "test-driven-development", "using-git-worktrees",
-    "using-superpowers", "verification-before-completion", "writing-plans",
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
 ]
 SOURCES = {
     "engineering-workflow": {
@@ -54,23 +125,71 @@ SOURCES = {
         **{s: ("obra/superpowers", f"skills/{s}", "2026-10-29", "MIT", "LICENSE") for s in SUPERPOWERS},
         "ponytail": ("DietrichGebert/ponytail", "skills/ponytail/SKILL.md", "2026-10-29", "MIT", "LICENSE"),
         "find-docs": ("upstash/context7", "skills/find-docs/SKILL.md", "2026-10-29", "MIT", "LICENSE"),
-        "system-design": ("anthropics/knowledge-work-plugins", "engineering/skills/system-design/SKILL.md", "2026-10-29", "Apache-2.0", "LICENSE"),
-        "playwright": ("currents-dev/playwright-best-practices-skill; microsoft/playwright-cli; openai/skills", "fused from three upstream skills", "2026-10-29", "MIT; Apache-2.0", "licenses/"),
+        "system-design": (
+            "anthropics/knowledge-work-plugins",
+            "engineering/skills/system-design/SKILL.md",
+            "2026-10-29",
+            "Apache-2.0",
+            "LICENSE",
+        ),
+        "playwright": (
+            "currents-dev/playwright-best-practices-skill; microsoft/playwright-cli; openai/skills",
+            "fused from three upstream skills",
+            "2026-10-29",
+            "MIT; Apache-2.0",
+            "licenses/",
+        ),
         "git-conventions": ("original", "-", "-", "original", "licenses/ATTRIBUTION.md"),
     },
     "ui-design": {
         "ui-design-guide": ("original", "-", "-", "original", "-"),
-        "frontend-design": ("anthropics/skills", "skills/frontend-design", "2026-10-30", "Apache-2.0", "LICENSE.txt"),
-        "web-artifacts-builder": ("anthropics/skills", "skills/web-artifacts-builder", "2026-10-29", "Apache-2.0", "LICENSE.txt"),
-        "design-system": ("anthropics/knowledge-work-plugins", "design/skills/design-system/SKILL.md", "2026-10-29", "Apache-2.0", "LICENSE"),
+        "frontend-design": (
+            "anthropics/skills",
+            "skills/frontend-design",
+            "2026-10-30",
+            "Apache-2.0",
+            "LICENSE.txt",
+        ),
+        "web-artifacts-builder": (
+            "anthropics/skills",
+            "skills/web-artifacts-builder",
+            "2026-10-29",
+            "Apache-2.0",
+            "LICENSE.txt",
+        ),
+        "design-system": (
+            "anthropics/knowledge-work-plugins",
+            "design/skills/design-system/SKILL.md",
+            "2026-10-29",
+            "Apache-2.0",
+            "LICENSE",
+        ),
     },
     "skill-authoring": {
-        "skill-creator": ("anthropics/skills", "skills/skill-creator", "2026-10-29", "Apache-2.0", "LICENSE.txt"),
+        "skill-creator": (
+            "anthropics/skills",
+            "skills/skill-creator",
+            "2026-10-29",
+            "Apache-2.0",
+            "LICENSE.txt",
+        ),
     },
     "research-and-writing": {
         "research-and-writing-guide": ("original", "-", "-", "original", "-"),
-        "humanizer": ("blader/humanizer; petergyang/no-ai-slop; original", "merged, with original patterns", "2026-10-30", "MIT", "licenses/"),
-        "caveman": ("JuliusBrussee/caveman", "skills/caveman/SKILL.md", "2026-10-29", "Apache-2.0", "LICENSE"),
+        "humanizer": (
+            "blader/humanizer; petergyang/no-ai-slop; original",
+            "merged, with original patterns",
+            "2026-10-30",
+            "MIT",
+            "licenses/",
+        ),
+        "caveman": (
+            "JuliusBrussee/caveman",
+            "skills/caveman/SKILL.md",
+            "2026-10-29",
+            "Apache-2.0",
+            "LICENSE",
+        ),
     },
 }
 NOTES = {
@@ -91,8 +210,14 @@ NOTES = {
 
 
 def wrap(text, first="", rest=""):
-    return textwrap.fill(text, width=108, initial_indent=first, subsequent_indent=rest,
-                         break_long_words=False, break_on_hyphens=False)
+    return textwrap.fill(
+        text,
+        width=108,
+        initial_indent=first,
+        subsequent_indent=rest,
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
 
 
 def frontmatter(path):
@@ -127,15 +252,26 @@ def third_party_rows(plugin):
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if line.startswith("|") and len(cells) >= 4 and not set(cells[0]) <= set("-: ") and cells[0] != "skill":
+            if (
+                line.startswith("|")
+                and len(cells) >= 4
+                and not set(cells[0]) <= set("-: ")
+                and cells[0] != "skill"
+            ):
                 rows[cells[0]] = (cells[1], cells[2], cells[3])
     return rows
 
 
 def write_third_party(name, plugin):
     rows = SOURCES[name]
-    out = ["# Third party", "", "Where each skill came from and under what license. `original` means written for this repo.", "",
-           "| skill | repo | source path | taken | license | license file |", "| --- | --- | --- | --- | --- | --- |"]
+    out = [
+        "# Third party",
+        "",
+        "Where each skill came from and under what license. `original` means written for this repo.",
+        "",
+        "| skill | repo | source path | taken | license | license file |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
     for skill in sorted(rows):
         repo, path, taken, lic, lfile = rows[skill]
         lf = f"`skills/{skill}/{lfile}`" if lfile not in ("-",) else "-"
@@ -147,14 +283,29 @@ def write_third_party(name, plugin):
 def write_readme(name, plugin):
     version, category, desc, keywords = META[name]
     skills = skills_of(plugin)
-    out = [f"# {name}", "", wrap(desc), "", f"Install: `/plugin marketplace add frzxw/skills`, then `/plugin install {name}@{MARKETPLACE}`.", "",
-           f"## Skills ({len(skills)})", ""]
+    out = [
+        f"# {name}",
+        "",
+        wrap(desc),
+        "",
+        f"Install: `/plugin marketplace add frzxw/skills`, then `/plugin install {name}@{MARKETPLACE}`.",
+        "",
+        f"## Skills ({len(skills)})",
+        "",
+    ]
     for d in skills:
         fm, _ = frontmatter(d / "SKILL.md")
         out.append(wrap(f"`{d.name}`: {short((fm or {}).get('description'))}", "- ", "  "))
-    out += ["", "## Sources and licenses", "",
-            wrap("Most skills here are adapted or copied from open-source projects. Each one is listed with its "
-                 "upstream repository, commit and license in [THIRD_PARTY.md](THIRD_PARTY.md)."), ""]
+    out += [
+        "",
+        "## Sources and licenses",
+        "",
+        wrap(
+            "Most skills here are adapted or copied from open-source projects. Each one is listed with its "
+            "upstream repository, commit and license in [THIRD_PARTY.md](THIRD_PARTY.md)."
+        ),
+        "",
+    ]
     if (plugin / "LICENSES").is_dir():
         out += [wrap("The upstream license texts are in `LICENSES/`, one file per repository."), ""]
     (plugin / "README.md").write_text("\n".join(out), encoding="utf-8")
@@ -162,11 +313,21 @@ def write_readme(name, plugin):
 
 def write_manifest(name, plugin):
     version, category, desc, keywords = META[name]
-    manifest = {"name": name, "version": version, "description": desc, "author": OWNER, "homepage": f"{REPO}/tree/main/plugins/{name}",
-                "repository": REPO, "license": LICENSE_FIELD, "keywords": keywords}
+    manifest = {
+        "name": name,
+        "version": version,
+        "description": desc,
+        "author": OWNER,
+        "homepage": f"{REPO}/tree/main/plugins/{name}",
+        "repository": REPO,
+        "license": LICENSE_FIELD,
+        "keywords": keywords,
+    }
     d = plugin / ".claude-plugin"
     d.mkdir(exist_ok=True)
-    (d / "plugin.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (d / "plugin.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def cmd_build(_):
@@ -183,17 +344,30 @@ def cmd_build(_):
         "name": MARKETPLACE,
         "description": "Claude skills organised by field, each with its sources and licenses.",
         "owner": OWNER,
-        "metadata": {"description": "Claude skills organised by field, each with its sources and licenses.", "version": "0.1.0"},
+        "metadata": {
+            "description": "Claude skills organised by field, each with its sources and licenses.",
+            "version": "0.1.0",
+        },
         "plugins": [
-            {"name": n, "source": f"./plugins/{n}", "description": META[n][2], "version": META[n][0],
-             "author": OWNER, "homepage": f"{REPO}/tree/main/plugins/{n}", "category": META[n][1],
-             "keywords": META[n][3], "license": LICENSE_FIELD}
+            {
+                "name": n,
+                "source": f"./plugins/{n}",
+                "description": META[n][2],
+                "version": META[n][0],
+                "author": OWNER,
+                "homepage": f"{REPO}/tree/main/plugins/{n}",
+                "category": META[n][1],
+                "keywords": META[n][3],
+                "license": LICENSE_FIELD,
+            }
             for n in sorted(META)
         ],
     }
     out = ROOT / ".claude-plugin"
     out.mkdir(exist_ok=True)
-    (out / "marketplace.json").write_text(json.dumps(market, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out / "marketplace.json").write_text(
+        json.dumps(market, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"built {len(META)} plugins")
 
 
@@ -231,8 +405,13 @@ def check_evals(plugin, skill_dir, fm, err):
 
 def cmd_validate(_):
     errors, warns = [], []
-    err = lambda where, msg: errors.append(f"{where}: {msg}")
-    warn = lambda where, msg: warns.append(f"{where}: {msg}")
+
+    def err(where, msg):
+        errors.append(f"{where}: {msg}")
+
+    def warn(where, msg):
+        warns.append(f"{where}: {msg}")
+
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     listed = {p["name"]: p for p in market["plugins"]}
     dirs = {p.name for p in PLUGINS.iterdir() if p.is_dir()}
@@ -307,10 +486,10 @@ def cmd_validate(_):
             if s not in names:
                 warn(n, f"THIRD_PARTY.md lists {s}, which is not a skill folder")
         lic_dir = plugin / "LICENSES"
-        for skill, (repo, commit, lic) in rows.items():
-            if repo not in ("original", "") and lic_dir.is_dir():
-                if not (lic_dir / (repo.replace("/", "__") + ".txt")).exists():
-                    err(n, f"no license text for {repo} in LICENSES/")
+        for repo, _commit, _lic in rows.values():
+            missing = not (lic_dir / (repo.replace("/", "__") + ".txt")).exists()
+            if repo not in ("original", "") and lic_dir.is_dir() and missing:
+                err(n, f"no license text for {repo} in LICENSES/")
     for w in warns:
         print("warn ", w)
     for e in errors:

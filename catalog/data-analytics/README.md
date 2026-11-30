@@ -6,9 +6,9 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin        | Skills | Agents | Commands |
-| ------------- | ------ | ------ | -------- |
-| [data](#data) | 7      | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [data](#data) | 7 | 0 | 0 |
 
 ### data
 

@@ -6,13 +6,13 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                                              | Skills | Agents | Commands |
-| --------------------------------------------------- | ------ | ------ | -------- |
-| [anidoodle](#anidoodle)                             | 1      | 0      | 0        |
-| [animation](#animation)                             | 14     | 0      | 0        |
-| [claude-animation-skills](#claude-animation-skills) | 10     | 0      | 0        |
-| [gsap-skills](#gsap-skills)                         | 8      | 0      | 0        |
-| [svg-animation](#svg-animation)                     | 2      | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [anidoodle](#anidoodle) | 1 | 0 | 0 |
+| [animation](#animation) | 14 | 0 | 0 |
+| [claude-animation-skills](#claude-animation-skills) | 10 | 0 | 0 |
+| [gsap-skills](#gsap-skills) | 8 | 0 | 0 |
+| [svg-animation](#svg-animation) | 2 | 0 | 0 |
 
 ### anidoodle
 

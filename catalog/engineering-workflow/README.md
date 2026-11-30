@@ -6,12 +6,12 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                                  | Skills | Agents | Commands |
-| --------------------------------------- | ------ | ------ | -------- |
-| [engineering](#engineering)             | 7      | 0      | 0        |
-| [feature-dev](#feature-dev)             | 0      | 3      | 1        |
-| [mattpocock-skills](#mattpocock-skills) | 19     | 0      | 0        |
-| [pr-review-toolkit](#pr-review-toolkit) | 0      | 6      | 1        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [engineering](#engineering) | 7 | 0 | 0 |
+| [feature-dev](#feature-dev) | 0 | 3 | 1 |
+| [mattpocock-skills](#mattpocock-skills) | 19 | 0 | 0 |
+| [pr-review-toolkit](#pr-review-toolkit) | 0 | 6 | 1 |
 
 ### engineering
 

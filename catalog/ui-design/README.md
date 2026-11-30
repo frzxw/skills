@@ -7,14 +7,14 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                                          | Skills | Agents | Commands |
-| ----------------------------------------------- | ------ | ------ | -------- |
-| [design](#design)                               | 3      | 0      | 0        |
-| [design-engineering](#design-engineering)       | 18     | 0      | 0        |
-| [impeccable](#impeccable)                       | 1      | 5      | 0        |
-| [ui-ux-pro-max](#ui-ux-pro-max)                 | 1      | 0      | 0        |
-| [ux-system-principles](#ux-system-principles)   | 8      | 0      | 0        |
-| [web-design-guidelines](#web-design-guidelines) | 1      | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [design](#design) | 3 | 0 | 0 |
+| [design-engineering](#design-engineering) | 18 | 0 | 0 |
+| [impeccable](#impeccable) | 1 | 5 | 0 |
+| [ui-ux-pro-max](#ui-ux-pro-max) | 1 | 0 | 0 |
+| [ux-system-principles](#ux-system-principles) | 8 | 0 | 0 |
+| [web-design-guidelines](#web-design-guidelines) | 1 | 0 | 0 |
 
 ### design
 

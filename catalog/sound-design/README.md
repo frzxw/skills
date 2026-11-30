@@ -6,9 +6,9 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                        | Skills | Agents | Commands |
-| ----------------------------- | ------ | ------ | -------- |
-| [sound-design](#sound-design) | 11     | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [sound-design](#sound-design) | 11 | 0 | 0 |
 
 ### sound-design
 

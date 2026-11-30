@@ -6,10 +6,10 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                                  | Skills | Agents | Commands |
-| --------------------------------------- | ------ | ------ | -------- |
-| [claude-code-setup](#claude-code-setup) | 1      | 0      | 0        |
-| [plugin-dev](#plugin-dev)               | 6      | 3      | 1        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [claude-code-setup](#claude-code-setup) | 1 | 0 | 0 |
+| [plugin-dev](#plugin-dev) | 6 | 3 | 1 |
 
 ### claude-code-setup
 

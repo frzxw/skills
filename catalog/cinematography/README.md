@@ -6,9 +6,9 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                            | Skills | Agents | Commands |
-| --------------------------------- | ------ | ------ | -------- |
-| [cinematography](#cinematography) | 25     | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [cinematography](#cinematography) | 25 | 0 | 0 |
 
 ### cinematography
 

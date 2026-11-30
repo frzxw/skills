@@ -11,6 +11,7 @@ events each plugin ships. `build` turns inventory.json and builtin.json into
 catalog/README.md and one page per domain. Run `npm run format` afterwards so
 the output matches the repo's Prettier style.
 """
+
 import argparse
 import glob
 import html
@@ -26,24 +27,84 @@ CATALOG = Path(__file__).resolve().parent.parent
 
 # slug, title, one-line scope
 DOMAINS = [
-    ("scriptwriting", "Scriptwriting", "Research, ideas, hooks, story structure, storyboards and previs for short video."),
+    (
+        "scriptwriting",
+        "Scriptwriting",
+        "Research, ideas, hooks, story structure, storyboards and previs for short video.",
+    ),
     ("editorial", "Editorial", "Cuts, continuity, pacing, beat sync, transitions, B-roll and shot recipes."),
-    ("cinematography", "Cinematography", "Camera movement, shot size, lenses, composition, lighting, lookdev and exposure."),
+    (
+        "cinematography",
+        "Cinematography",
+        "Camera movement, shot size, lenses, composition, lighting, lookdev and exposure.",
+    ),
     ("sound-design", "Sound design", "Cue maps, SFX, music, mix, loudness and licensing."),
     ("visual-effects", "Visual effects", "Fire, smoke, particles, shaders, bloom, physics and simulation."),
-    ("3d-scenes", "3D scenes", "Blender and Three.js scene work: blockout, set dressing, environments, cities, vegetation, creatures, sky."),
-    ("animation", "Animation", "Animation principles, timing, easing, characters, kinetic type, SVG, GSAP and reel-style animation kits."),
-    ("infographics", "Infographics and data viz", "Charts, infographics, maps and data motion, with honest scales and clear headlines."),
-    ("video-tooling", "Video tooling", "HTML-to-video and React-to-video renderers: HyperFrames and Remotion."),
-    ("ui-design", "UI and UX design", "Anti-slop frontend design, UX writing, accessibility, design handoff and research, and motion for interfaces."),
-    ("engineering-workflow", "Engineering workflow", "Feature development, code and PR review, testing strategy, incident response and other engineering routines."),
-    ("security", "Security", "Vulnerability scanning, threat modelling, patch review and secure-coding hooks."),
-    ("platforms-and-infra", "Platforms and infrastructure", "Deploy, database, payments, edge and observability platforms with their MCP servers."),
-    ("data-analytics", "Data and analytics", "SQL, exploration, statistics, validation, visualisation and dashboards."),
-    ("documents-office", "Documents and office files", "Word, Excel, PowerPoint and PDF files, and co-authoring documents."),
-    ("browser-automation", "Browser and computer use", "Driving Chrome, the built-in browser and the desktop."),
-    ("research-and-writing", "Research and writing", "Deep research across many sources, and learning new topics."),
-    ("skill-authoring", "Skill and plugin authoring", "Building plugins, agents, hooks and commands for Claude Code, and recommending automations."),
+    (
+        "3d-scenes",
+        "3D scenes",
+        "Blender and Three.js scene work: blockout, set dressing, environments, cities, vegetation, creatures, sky.",
+    ),
+    (
+        "animation",
+        "Animation",
+        "Animation principles, timing, easing, characters, kinetic type, SVG, GSAP and reel-style animation kits.",
+    ),
+    (
+        "infographics",
+        "Infographics and data viz",
+        "Charts, infographics, maps and data motion, with honest scales and clear headlines.",
+    ),
+    (
+        "video-tooling",
+        "Video tooling",
+        "HTML-to-video and React-to-video renderers: HyperFrames and Remotion.",
+    ),
+    (
+        "ui-design",
+        "UI and UX design",
+        "Anti-slop frontend design, UX writing, accessibility, design handoff and research, and motion for interfaces.",
+    ),
+    (
+        "engineering-workflow",
+        "Engineering workflow",
+        "Feature development, code and PR review, testing strategy, incident response and other engineering routines.",
+    ),
+    (
+        "security",
+        "Security",
+        "Vulnerability scanning, threat modelling, patch review and secure-coding hooks.",
+    ),
+    (
+        "platforms-and-infra",
+        "Platforms and infrastructure",
+        "Deploy, database, payments, edge and observability platforms with their MCP servers.",
+    ),
+    (
+        "data-analytics",
+        "Data and analytics",
+        "SQL, exploration, statistics, validation, visualisation and dashboards.",
+    ),
+    (
+        "documents-office",
+        "Documents and office files",
+        "Word, Excel, PowerPoint and PDF files, and co-authoring documents.",
+    ),
+    (
+        "browser-automation",
+        "Browser and computer use",
+        "Driving Chrome, the built-in browser and the desktop.",
+    ),
+    (
+        "research-and-writing",
+        "Research and writing",
+        "Deep research across many sources, and learning new topics.",
+    ),
+    (
+        "skill-authoring",
+        "Skill and plugin authoring",
+        "Building plugins, agents, hooks and commands for Claude Code, and recommending automations.",
+    ),
 ]
 
 PLUGIN_DOMAIN = {
@@ -147,7 +208,7 @@ INSTALLED_FROM = {
 
 def frontmatter(path):
     try:
-        text = open(path, encoding="utf-8").read()
+        text = Path(path).read_text(encoding="utf-8")
     except OSError:
         return {}
     m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
@@ -229,7 +290,9 @@ def cmd_export(args):
             continue
         plugins[entry["name"]] = entry
     data = sorted(plugins.values(), key=lambda p: p["name"])
-    (CATALOG / "inventory.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (CATALOG / "inventory.json").write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"{len(data)} plugins, {sum(len(p['skills']) for p in data)} skills")
 
 
@@ -249,8 +312,12 @@ def short(text, limit=170):
 
 def wrap(text, first="", rest=""):
     return textwrap.fill(
-        text, width=108, initial_indent=first, subsequent_indent=rest,
-        break_long_words=False, break_on_hyphens=False,
+        text,
+        width=108,
+        initial_indent=first,
+        subsequent_indent=rest,
+        break_long_words=False,
+        break_on_hyphens=False,
     )
 
 
@@ -313,20 +380,32 @@ def curate(plugins, builtin, cur):
 
 
 def overlaps_page(cur, total_plugins, total_skills):
-    out = ["# Left out and why", "", wrap(
-        "The inventory holds every plugin and skill in my setup. The catalog lists only the ones worth keeping: "
-        "where skills overlap, one wins and the rest are dropped. This page records each call."), "",
-        f"Inventory: {total_plugins} plugins, {total_skills} plugin skills.", "",
-        "Back to the [catalog](README.md).", "", "## Overlaps", ""]
+    out = [
+        "# Left out and why",
+        "",
+        wrap(
+            "The inventory holds every plugin and skill in my setup. The catalog lists only the ones worth keeping: "
+            "where skills overlap, one wins and the rest are dropped. This page records each call."
+        ),
+        "",
+        f"Inventory: {total_plugins} plugins, {total_skills} plugin skills.",
+        "",
+        "Back to the [catalog](README.md).",
+        "",
+        "## Overlaps",
+        "",
+    ]
     out += ["| Topic | Winner | Dropped | Why |", "| --- | --- | --- | --- |"]
     for o in cur["overlaps"]:
         dropped = ", ".join(f"`{d}`" for d in o["dropped"])
         out.append(f"| {o['topic']} | `{o['winner']}` | {dropped} | {o['why']} |")
     out += ["", "## Left out by rule", ""]
-    for key, label, field in (("platform", "Platform and vendor plugins", "plugins"),
-                              ("builtin_platform", "Built-in skills for Claude's own app", "refs"),
-                              ("vendored", "Already vendored in this repo", "plugins"),
-                              ("narrow", "Narrow or author-specific skills", "skills")):
+    for key, label, field in (
+        ("platform", "Platform and vendor plugins", "plugins"),
+        ("builtin_platform", "Built-in skills for Claude's own app", "refs"),
+        ("vendored", "Already vendored in this repo", "plugins"),
+        ("narrow", "Narrow or author-specific skills", "skills"),
+    ):
         names = cur[key][field]
         if key == "vendored":
             names = names + cur[key]["skills"] + ["builtin " + b for b in cur[key]["builtin"]]
@@ -361,7 +440,10 @@ def cmd_build(_args):
         if ps:
             page += ["## Plugins", ""]
             page += ["| Plugin | Skills | Agents | Commands |", "| --- | --- | --- | --- |"]
-            page += [f"| [{p['name']}](#{p['name'].lower()}) | {len(p['skills'])} | {len(p['agents'])} | {len(p['commands'])} |" for p in ps]
+            page += [
+                f"| [{p['name']}](#{p['name'].lower()}) | {len(p['skills'])} | {len(p['agents'])} | {len(p['commands'])} |"
+                for p in ps
+            ]
             page += [""]
             for p in ps:
                 page += plugin_section(p)
@@ -391,14 +473,19 @@ def cmd_build(_args):
         "| --- | --- | --- | --- | --- |",
     ]
     for slug, title, scope, ps, bs in rows:
-        idx.append(f"| [{title}]({slug}/README.md) | {len(ps)} | {sum(len(p['skills']) for p in ps)} | {len(bs)} | {scope} |")
+        idx.append(
+            f"| [{title}]({slug}/README.md) | {len(ps)} | {sum(len(p['skills']) for p in ps)} | {len(bs)} | {scope} |"
+        )
     idx += ["", "## Plugin index", "", "| Plugin | Field | Version | Author |", "| --- | --- | --- | --- |"]
     by_slug = {d[0]: d[1] for d in DOMAINS}
     (CATALOG / "overlaps.md").write_text(
-        overlaps_page(cur, len(all_plugins), sum(len(p["skills"]) for p in all_plugins)), encoding="utf-8")
+        overlaps_page(cur, len(all_plugins), sum(len(p["skills"]) for p in all_plugins)), encoding="utf-8"
+    )
     for p in plugins:
         d = PLUGIN_DOMAIN[p["name"]]
-        idx.append(f"| {p['name']} | [{by_slug[d]}]({d}/README.md#{p['name'].lower()}) | {p['version']} | {p['author']} |")
+        idx.append(
+            f"| {p['name']} | [{by_slug[d]}]({d}/README.md#{p['name'].lower()}) | {p['version']} | {p['author']} |"
+        )
     idx += [
         "",
         "## Refreshing",
@@ -415,7 +502,9 @@ def cmd_build(_args):
         "",
     ]
     (CATALOG / "README.md").write_text("\n".join(idx), encoding="utf-8")
-    print(f"built {len(rows)} field pages: {len(plugins)} plugins, {sum(len(p['skills']) for p in plugins)} skills, {len(builtin)} built-in")
+    print(
+        f"built {len(rows)} field pages: {len(plugins)} plugins, {sum(len(p['skills']) for p in plugins)} skills, {len(builtin)} built-in"
+    )
 
 
 def main():

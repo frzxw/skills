@@ -6,9 +6,9 @@ Back to the [catalog](../README.md).
 
 ## Plugins
 
-| Plugin                  | Skills | Agents | Commands |
-| ----------------------- | ------ | ------ | -------- |
-| [3d-scenes](#3d-scenes) | 15     | 0      | 0        |
+| Plugin | Skills | Agents | Commands |
+| --- | --- | --- | --- |
+| [3d-scenes](#3d-scenes) | 15 | 0 | 0 |
 
 ### 3d-scenes
 
