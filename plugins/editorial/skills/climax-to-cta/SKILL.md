@@ -14,6 +14,6 @@ Use in order: `pacing-arc` + `beat-grid` + `speed-ramp` + `safe-areas` + `audio-
 
 Recipe: Shorten shots to the drop, one ramp, hold the final frame, CTA inside safe margins.
 
-Skills come from plugins: composition-basics, editing-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography, editorial and sound-design plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

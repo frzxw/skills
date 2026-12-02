@@ -14,6 +14,6 @@ Use in order: `shot-size` + `camera-movement` + `safe-areas` + `staging-one-acti
 
 Recipe: ECU or CU, push-in or whip-in, one action, hit SFX on frame 0, text inside safe area. Script side: `short-form-video-script`, `video-script`.
 
-Skills come from plugins: camera-basics, composition-basics, editing-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography and sound-design plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

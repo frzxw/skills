@@ -14,6 +14,6 @@ Use in order: `anticipation-follow-through` + `speed-ramp` + `camera-angle` + `b
 
 Recipe: Wind up, ramp slow, low angle, land on the beat, settle 12+ frames.
 
-Skills come from plugins: camera-basics, editing-basics, motion-basics. Load only the ones the shot needs.
+Skills in this recipe live in the animation, cinematography and editorial plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

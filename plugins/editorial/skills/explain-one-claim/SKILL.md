@@ -14,6 +14,6 @@ Use in order: `staging-one-action` + `enter-exit-direction` + `a-roll-b-roll` + 
 
 Recipe: One action, entrance by reading direction, B-roll matching the sentence, cut during motion.
 
-Skills come from plugins: composition-basics, editing-basics, motion-basics. Load only the ones the shot needs.
+Skills in this recipe live in the animation, cinematography and editorial plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

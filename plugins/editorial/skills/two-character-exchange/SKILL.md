@@ -14,6 +14,6 @@ Use in order: `continuity-180` + `shot-size` + `camera-angle` + `cut-types`
 
 Recipe: Keep the axis, over-the-shoulder to CU, step sizes, J/L cut for overlap.
 
-Skills come from plugins: camera-basics, editing-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography and editorial plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

@@ -14,6 +14,6 @@ Use in order: `camera-movement` + `depth-layers` + `lens-and-dof` + `shot-size`
 
 Recipe: Pull back or pedestal up, layered parallax, wide lens, end on EWS.
 
-Skills come from plugins: camera-basics, composition-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography plugin. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.
