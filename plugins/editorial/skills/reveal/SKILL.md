@@ -14,6 +14,6 @@ Use in order: `camera-movement` + `shot-size` + `focal-point-thirds` + `pacing-a
 
 Recipe: Start CU, pull back to WS or EWS, leave negative space, hold after the reveal, music swells then drops.
 
-Skills come from plugins: camera-basics, composition-basics, editing-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography, editorial and sound-design plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.

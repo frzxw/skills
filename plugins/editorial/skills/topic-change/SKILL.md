@@ -14,6 +14,6 @@ Use in order: `cut-types` + `camera-movement` + `pacing-arc` + `audio-hierarchy`
 
 Recipe: Match cut or J-cut, whip pan, reset pace, new musical phrase.
 
-Skills come from plugins: camera-basics, editing-basics. Load only the ones the shot needs.
+Skills in this recipe live in the cinematography, editorial and sound-design plugins. Load only the ones the shot needs.
 
 Starting hypothesis: render one test shot, judge it, adjust.
